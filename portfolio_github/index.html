@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Rayan Gaoua</title>
+<meta name="claude:search" content="Portfolio web d'un étudiant de BUT GEII (parcours Électronique et Systèmes Embarqués) à CY Cergy Paris Université. Il présente des preuves de projets et de TP (multiplieur AD633, enregistreur vocal, transistors, pannes réparées) rattachées aux compétences Concevoir, Vérifier, Maintenir et Implanter, avec auto-évaluation. Style carnet de laboratoire, clair ou sombre. Aussi appelé CV numérique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan : carnet de laboratoire. Papier gris froid, encre bleu nuit, une seule trace d'oscilloscope en accent. */
+:root{--paper:#f3f6f8;--card:#ffffff;--ink:#101c26;--muted:#4f606c;--line:#cfd9e0;--accent:#0a6f8c;--signal:#b86500;--soft:#e4edf2;
+--display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0d1820;--card:#13232d;--ink:#e6eef3;--muted:#93a6b3;--line:#243845;--accent:#4cc3e0;--signal:#f0a23a;--soft:#182c38;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0d1820;--card:#13232d;--ink:#e6eef3;--muted:#93a6b3;--line:#243845;--accent:#4cc3e0;--signal:#f0a23a;--soft:#182c38;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;font-weight:400}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+p{max-width:68ch;margin:0 0 .9em}
+code,.mono{font-family:var(--mono);font-size:.9em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px}
+.hero .wrap{padding-top:44px;padding-bottom:0}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;max-width:none}
+.hero h1{font:400 clamp(44px,8vw,92px)/.95 var(--display);margin:0 0 20px;letter-spacing:-.01em}
+.hero h1 em{color:var(--accent)}
+.lead{font-size:clamp(18px,2.4vw,22px);line-height:1.5;color:var(--ink);max-width:60ch}
+.trace{display:block;width:100%;height:auto;margin-top:18px}
+.trace path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}
+.trace .mid{stroke:var(--signal);stroke-width:1;stroke-dasharray:4 5;opacity:.8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);background:var(--card)}
+.facts div{padding:14px 18px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.facts span{font-size:15px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font:500 14px/1 var(--body);padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.nav a:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<header class="hero" id="haut">
+  <div class="wrap">
+    <p class="tag">Portfolio S3 · BUT GEII 2e année · parcours ESE · 2026-2027</p>
+    <h1>Rayan Gaoua,<br>je suis le <em>signal</em> pour trouver la panne.</h1>
+    <p class="lead">Étudiant en électronique à CY Cergy. Mes preuves, mes mesures, mes limites.</p>
+    <svg class="trace" viewBox="0 0 980 90" preserveAspectRatio="none" aria-hidden="true" height="90">
+      <line class="mid" x1="0" y1="45" x2="980" y2="45" style="stroke:var(--signal);stroke-width:1;stroke-dasharray:4 5;opacity:.8"/>
+      <path d="M0 45 C 40 -5, 80 -5, 122.5 45 S 205 95, 245 45 S 330 -5, 367.5 45 S 450 95, 490 45 S 575 -5, 612.5 45 S 695 95, 735 45 S 820 -5, 857.5 45 S 940 95, 980 45"/>
+    </svg>
+  </div>
+  <div class="facts">
+    <div><b>Formation</b><span>BUT GEII, Électronique et Systèmes Embarqués</span></div>
+    <div><b>Recherche</b><span>Stage de 10 semaines, avril à juin 2027</span></div>
+    <div><b>Ensuite</b><span>Alternance en BUT3 dès septembre 2027</span></div>
+    <div><b>Outils</b><span>C/C++ sur STM32, VHDL, Proteus, Quartus, oscilloscope</span></div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#suite">Limites et suite</a>
+</div></nav>
+
+<style>
+section.comp{scroll-margin-top:60px;padding:56px 0 8px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.comp h2{font:400 clamp(36px,6vw,60px)/1 var(--display);margin:0 0 6px}
+.comp h2 em{color:var(--accent)}
+.statement{font:italic 400 clamp(20px,3vw,26px)/1.35 var(--display);max-width:52ch;margin:10px 0 26px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.card h3{font:600 17px/1.3 var(--body);margin:0 0 4px}
+.card .sub{font:500 12px/1.4 var(--mono);color:var(--muted);margin:0 0 12px;max-width:none}
+.card ul{margin:0 0 10px;padding-left:20px}
+.card li{margin-bottom:4px}
+.scroll{overflow-x:auto;margin:10px 0 12px;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font:400 14px/1.4 var(--mono);min-width:420px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--soft);font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.03em}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+table.txt td,table.txt th{text-align:left;white-space:normal;font:400 14px/1.45 var(--body)}
+table.txt th{font:500 12px/1.3 var(--mono)}
+.note{font-size:14px;color:var(--muted);max-width:none}
+.fig{margin:10px 0 12px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.fig figcaption{font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:10px 0 12px}
+.figs .fig{margin:0}
+.ph{display:flex;align-items:center;justify-content:center;min-height:140px;border:1.5px dashed var(--line);border-radius:6px;background:var(--soft);color:var(--muted);font:500 13px/1.4 var(--mono);text-align:center;padding:14px;margin:10px 0}
+.eval{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px;margin:6px 0 40px}
+.eval h3{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.meter{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.meter span{font:500 11px/1.2 var(--mono);text-align:center;padding:9px 2px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:var(--paper)}
+.meter span.on{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:500}
+.eval p{margin:0}
+.ac{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.ac li{font:500 12px/1.3 var(--mono);padding:6px 9px;border-radius:3px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+@media (max-width:560px){.meter{grid-template-columns:repeat(3,1fr)}.facts div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<style>
+.cta{margin:22px 0 0}
+.btn{display:inline-block;text-decoration:none;font:500 15px/1 var(--body);padding:13px 18px;border-radius:999px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);margin:0 8px 8px 0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+section.blk{scroll-margin-top:60px;padding:56px 0 24px}
+.blk h2{font:400 clamp(34px,5.5vw,56px)/1 var(--display);margin:0 0 8px}
+.blk h2 em{color:var(--accent)}
+.intro{color:var(--muted);max-width:62ch;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font:500 14px/1 var(--body);padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.tile{display:block;width:100%;text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.tile[hidden]{display:none}
+.cover{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+.cover>img,.cover>svg,.cover>.typo{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s ease}
+.cover>img{object-fit:cover}
+.tile:hover .cover>img,.tile:hover .cover>svg,.tile:hover .cover>.typo,.tile:focus-visible .cover>img,.tile:focus-visible .cover>svg,.tile:focus-visible .cover>.typo{transform:scale(1.05)}
+.cover .veil{position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(8,18,26,.82));color:#fff;font:500 13px/1.3 var(--mono);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.tile:hover .veil,.tile:focus-visible .veil{opacity:1;transform:none}
+.typo{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:20px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.typo b{font:400 clamp(30px,5vw,44px)/1 var(--display);color:var(--ink)}
+.typo span{font:500 13px/1.3 var(--mono);color:var(--muted)}
+.typo .soon{color:var(--signal)}
+.cap{padding:12px 2px 0}
+.cap h3{font:400 24px/1.15 var(--display);margin:0 0 4px}
+.cap p{font:400 14px/1.4 var(--body);color:var(--muted);margin:0 0 8px;max-width:none}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.tags li{font:500 11px/1 var(--mono);letter-spacing:.04em;padding:5px 7px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:var(--card)}
+</style>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.comp-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.comp-card .kicker{margin:0}
+.comp-card h3{font:400 30px/1.05 var(--display);margin:0}
+.comp-card h3 em{color:var(--accent)}
+.comp-card .statement{font-size:19px;margin:0;max-width:none}
+.comp-card .eval{border:0;border-left:0;padding:0;margin:0;background:none}
+.proofs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.proofs button{font:500 13px/1 var(--body);padding:9px 12px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--accent);cursor:pointer}
+.proofs button:hover{background:var(--accent);color:var(--paper)}
+.lbl{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 0}
+html:has(dialog[open]){overflow:hidden}
+dialog.sheet{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:min(1040px,100vw - 24px);max-width:none;height:calc(100vh - 24px);max-height:none;margin:12px auto}
+dialog.sheet::backdrop{background:rgba(8,18,26,.6)}
+.sheet-in{display:flex;flex-direction:column;height:100%}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.sheet-bar button{font:500 14px/1 var(--body);padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.sheet-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.sheet-bar .pos{font:500 12px/1 var(--mono);color:var(--muted)}
+.sheet-body{flex:1;overflow:auto;padding:28px clamp(16px,4vw,40px) 40px}
+.sheet-body h2{font:400 clamp(34px,5vw,54px)/1 var(--display);margin:0 0 6px}
+.sheet-body .sub0{font:500 13px/1.4 var(--mono);color:var(--muted);margin:0 0 16px;max-width:none}
+.sheet-body h3.sec{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.sheet-foot{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:var(--card)}
+.sheet-foot button{font:500 14px/1.2 var(--body);padding:11px 15px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.sheet-foot button:hover{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+@media (max-width:560px){dialog.sheet{width:100vw;height:100vh;margin:0;border-radius:0}.sheet-foot button span{display:none}}
+</style>
+
+<style>
+/* Effets liés à la souris */
+.hero{position:relative;overflow:hidden;--mx:50%;--my:40%}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%);transition:opacity .3s}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--accent) 1px,transparent 1px),linear-gradient(90deg,var(--accent) 1px,transparent 1px);background-size:44px 44px;background-position:-1px -1px;opacity:.55;-webkit-mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 70%);mask-image:radial-gradient(260px circle at var(--mx) var(--my),#000,transparent 70%)}
+.hero .wrap,.hero .facts{position:relative;z-index:1}
+.hero h1{will-change:transform}
+.hero h1 .w{display:inline-block;transition:transform .25s ease-out;will-change:transform}
+.trace path#live{stroke-width:2.8}
+.glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%);opacity:0;transition:opacity .4s;mix-blend-mode:normal}
+.glow.on{opacity:1}
+.dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--signal);pointer-events:none;z-index:60;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .3s,background .2s}
+.dot.on{opacity:.9}
+.dot.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:color-mix(in srgb,var(--signal) 22%,transparent);border:1px solid var(--signal)}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--signal));z-index:70}
+.tiles{perspective:1100px}
+.tile{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.tile .cover{position:relative;transform:translateZ(0);box-shadow:0 1px 0 var(--line)}
+.tile:hover .cover{box-shadow:0 24px 40px -18px color-mix(in srgb,var(--ink) 45%,transparent)}
+.tile .cover::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 60%);opacity:0;transition:opacity .25s;mix-blend-mode:soft-light}
+.tile:hover .cover::after{opacity:1}
+.tile .cap{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .cap{transform:translateZ(28px) translateY(2px)}
+.comp-card{position:relative;overflow:hidden;transition:transform .3s ease,border-color .3s}
+.comp-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--gx,50%) var(--gy,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.comp-card:hover::before{opacity:1}
+.comp-card:hover{border-color:var(--accent)}
+.comp-card>*{position:relative}
+.meter span.on{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.btn{display:inline-block;will-change:transform;transition:transform .2s ease-out}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.chip{transition:transform .2s,background .2s,color .2s}
+.chip:hover{transform:translateY(-2px)}
+@media (hover:none),(pointer:coarse){.glow,.dot{display:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.glow,.dot{display:none}}
+</style>
+<style>
+/* Thème carte électronique : vert de vernis épargne, cuivre, vert phosphore */
+:root:root:root{--paper:#07281a;--card:#0d3a24;--ink:#e7f6ea;--muted:#9fcbac;--line:#1d6a43;--accent:#5dff9d;--signal:#e9b24f;--soft:#0f432a;color-scheme:dark}
+body{background:var(--paper)}
+#pcb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero,main,.facts{position:relative;z-index:1}
+.hero{background:none;border-bottom:1px solid var(--line)}
+.hero::after{background-image:none}
+.hero h1,h2,h3{text-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+.hero h1 em,h2 em{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 60%,transparent)}
+.tag,.facts b,.kicker,.chip,.tags li,.pos{letter-spacing:.1em}
+.tag::before{content:"● ";color:var(--accent)}
+.facts{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(4px)}
+.nav{background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.btn{background:var(--accent);color:#04200f;border-color:var(--accent);font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#04200f;border-color:var(--accent)}
+.tile .cover,.comp-card,.card{border-color:var(--line)}
+.tile:hover .cover{box-shadow:0 0 0 1px var(--accent),0 20px 50px -18px color-mix(in srgb,var(--accent) 55%,transparent)}
+.comp-card,.card{background:color-mix(in srgb,var(--card) 92%,transparent)}
+.cover .typo{background-color:var(--soft)}
+.veil{background:color-mix(in srgb,#04200f 78%,transparent);color:var(--accent)}
+dialog.sheet{background:var(--paper);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(2,18,10,.78)}
+.fig img{background:#fff}
+.prog{background:linear-gradient(90deg,var(--accent),var(--signal))}
+.dot{background:var(--accent)}
+.dot.big{background:color-mix(in srgb,var(--accent) 20%,transparent);border-color:var(--accent)}
+.glow{background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%)}
+::selection{background:var(--accent);color:#04200f}
+</style>
+<style>
+/* Texte plus grand et plus lisible */
+:root:root:root{--display:"Instrument Sans",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--muted:#c3e3cc;--ink:#f4fff6}
+body{font-size:21px;line-height:1.65}
+.wrap{max-width:1100px}
+p{max-width:60ch}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+.hero h1{font-size:clamp(46px,7.4vw,92px);line-height:1.02;font-weight:700}
+.hero h1 em,h2 em{font-style:normal}
+.lead{font-size:clamp(21px,2.6vw,27px);line-height:1.5;max-width:46ch}
+.blk h2{font-size:clamp(40px,6vw,64px);line-height:1.05;margin-bottom:12px}
+.intro{font-size:22px;max-width:50ch}
+.tag{font-size:14px}
+.btn{font-size:19px;padding:16px 28px}
+.chip{font-size:18px;padding:12px 22px}
+.nav a{font-size:17px;padding:11px 18px}
+.facts b{font-size:13px}.facts span{font-size:18px}
+.tile .cap h3{font-size:28px;line-height:1.15;margin:12px 0 6px}
+.tile .cap p{font-size:19px;color:var(--muted)}
+.tags li{font-size:14px;padding:5px 10px}
+.comp-card h3{font-size:32px;line-height:1.12}
+.comp-card .statement{font-size:21px;font-weight:500}
+.comp-card .kicker{font-size:14px}
+.comp-card p,.comp-card li{font-size:20px}
+.meter span{font-size:14px}
+.sheet-body h2{font-size:clamp(38px,5vw,58px);line-height:1.05}
+.sheet-body p,.sheet-body li{font-size:21px}.sheet-body .ac li{font-size:15px;line-height:1.35}.sheet-body .sub0{font-size:16px}
+.sheet-body h3.sec{font-size:16px}
+.sheet-body td,.sheet-body th{font-size:18px}
+.fig figcaption,.note{font-size:17px}
+#suite .card h3{font-size:30px}#suite .card li,#suite .card p{font-size:20px}
+.sheet-bar button,.sheet-foot button{font-size:18px}
+.comp-card h3 em,.hero h1 em{font-style:normal;color:var(--accent)}.comp-card .ac li{font-size:16px;line-height:1.4}.comp-card .eval h3,.comp-card .lbl{font-size:15px;font-weight:500;letter-spacing:.1em}.proofs button{font-size:17px}
+@media (max-width:640px){body{font-size:19px}}
+</style>
+<style>
+/* Moins de boutons : liens simples */
+.nav a{border:0;background:none;border-radius:0;padding:10px 14px;font-size:18px;color:var(--muted);position:relative}
+.nav a:hover{color:var(--accent);background:none}
+.chips{gap:6px 22px;margin:18px 0 28px}
+.chip{background:none!important;border:0!important;border-radius:0;padding:6px 0;font-size:19px;color:var(--muted)!important;border-bottom:2px solid transparent!important;transform:none!important}
+.chip:hover{color:var(--accent)!important}
+.chip[aria-pressed="true"]{color:var(--accent)!important;border-bottom-color:var(--accent)!important}
+.proofs{display:block;padding:0;list-style:none}
+.proofs li{display:inline;margin:0}
+.proofs li+li::before{content:" · ";color:var(--muted)}
+.proofs button{display:inline;background:none;border:0;border-radius:0;padding:0;font:inherit;font-size:18px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.proofs button:hover{color:var(--ink)}
+.sheet-bar button{background:none;border:0;color:var(--accent);font-size:19px;padding:6px 0}
+.sheet-bar button::before{content:"← "}.tile .tags{display:none}.ac{display:block;padding:0;list-style:none}.ac li{background:none!important;border:0!important;padding:2px 0!important;display:block;color:var(--muted);font-family:var(--body)!important}.ac li::before{content:"→ ";color:var(--accent)}
+.sheet-foot button{background:none;border:0;color:var(--accent);font-size:18px;padding:6px 0}
+
+</style>
+<style>
+/* Animations au clic */
+.ring{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;z-index:80;animation:ring .65s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:.95}to{transform:scale(5);opacity:0}}
+.ring.s{border-color:var(--signal);animation-delay:.08s;animation-duration:.8s}
+.tile:active{transform:scale(.96)!important;transition-duration:.08s}
+.btn:active,.chip:active,.nav a:active,.proofs button:active{transform:scale(.94)!important}
+dialog.sheet{transform-origin:var(--ox,50%) var(--oy,50%)}
+dialog.sheet[open]{animation:sheetIn .5s cubic-bezier(.2,.9,.2,1)}
+dialog.sheet[open]::backdrop{animation:bdIn .4s ease-out}
+dialog.sheet.closing{animation:sheetOut .26s ease-in forwards}
+dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
+@keyframes sheetIn{from{opacity:0;transform:scale(.55) translateY(40px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sheetOut{to{opacity:0;transform:scale(.7) translateY(30px);filter:blur(4px)}}
+@keyframes bdIn{from{opacity:0}to{opacity:1}}
+@keyframes bdOut{to{opacity:0}}
+.sheet-body.goN{animation:goN .42s cubic-bezier(.2,.8,.2,1)}
+.sheet-body.goP{animation:goP .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes goN{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes goP{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.sheet-body h2{animation:rise .6s .08s cubic-bezier(.2,.8,.2,1) both}
+.sheet-body .fig{animation:rise .6s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%{text-shadow:0 0 0 transparent;transform:translateX(0)}20%{text-shadow:0 0 40px var(--accent);transform:translateX(10px)}40%{transform:translateX(-6px)}60%{transform:translateX(3px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.ring{display:none}dialog.sheet[open],dialog.sheet.closing,.sheet-body h2,.sheet-body .fig{animation:none}}
+</style>
+<style>
+.grp{font-size:clamp(28px,3.6vw,38px);margin:42px 0 4px;color:var(--ink)}
+.grp::before{content:"// ";color:var(--accent);font-family:var(--mono);font-weight:400}
+.grpnote{color:var(--muted);font-size:19px;margin:0 0 22px}
+.tiles+.grp{margin-top:56px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs></svg><style>
+.fig.diag{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.fsvg{display:block;width:100%;height:auto}
+.cover .cov{position:absolute;inset:0;width:100%;height:100%;padding:8px;background:var(--card)}
+.tile .cover>svg.cov{transform:none}
+</style>
+<style>
+/* Plus de vert sur vert : accents jaunes et bleus, pistes du fond discrètes */
+:root:root:root{--accent:#ffd166;--signal:#8fd8ff;--muted:#cfe6d6}
+.hero h1 em,h2 em,.comp-card h3 em{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.hero h1,h2,h3{text-shadow:none}
+.btn,.chip[aria-pressed="true"]{color:#1a1400}
+.meter span.on{color:#1a1400}
+::selection{color:#1a1400}
+.glow{background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%)}
+.hero::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.09),transparent 70%)}
+.hero::after{opacity:.25}
+.tile:hover .cover{box-shadow:0 0 0 2px var(--accent),0 20px 50px -18px rgba(0,0,0,.6)}
+.comp-card::before{background:radial-gradient(320px circle at var(--gx) var(--gy),rgba(255,255,255,.06),transparent 70%)}
+.veil{color:var(--accent)}
+.tag::before{color:var(--accent)}
+.grp::before{color:var(--accent)}
+.sheet-body h3.sec{color:var(--accent)}
+</style>
+<main class="wrap">
+
+<section class="blk" id="projets">
+  <h2>Mes <em>projets</em></h2>
+  <p class="intro">Clique pour voir mes mesures. Filtre par compétence.</p>
+  <div class="chips" role="group" aria-label="Filtrer par compétence">
+    <button class="chip" data-filter="all" aria-pressed="true">Tous</button>
+    <button class="chip" data-filter="Concevoir" aria-pressed="false">Concevoir</button>
+    <button class="chip" data-filter="Vérifier" aria-pressed="false">Vérifier</button>
+    <button class="chip" data-filter="Maintenir" aria-pressed="false">Maintenir</button>
+    <button class="chip" data-filter="Implanter" aria-pressed="false">Implanter</button>
+  </div>
+  <h3 class="grp" id="grpProj">Projets</h3>
+  <p class="grpnote">Un cahier des charges, une réalisation complète, des tests.</p>
+  <div class="tiles" id="tiles">
+    <button class="tile" data-open="lum" data-tags="Concevoir Vérifier Maintenir Implanter">
+      <div class="cover"><img src="img/carte_lum.jpg" alt="Carte du capteur de luminosité soudée"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Capteur de luminosité</h3><p>Photodiode, filtre passe-bas, courbe en lux</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li><li>Maintenir</li><li>Implanter</li></ul></div>
+    </button>
+    <button class="tile" data-open="temp" data-tags="Concevoir Vérifier Maintenir Implanter">
+      <div class="cover"><img src="img/carte_temp.jpg" alt="Carte du capteur de température soudée"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Capteur de température</h3><p>Diode, amplificateur inverseur, plan de test</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li><li>Maintenir</li><li>Implanter</li></ul></div>
+    </button>
+    <button class="tile" data-open="multimetre" data-tags="Implanter">
+      <div class="cover"><img src="img/mm_typon.jpg" alt="Routage de la carte multimètre"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Carte multimètre</h3><p>Volt, ohm, capacité, traceur XY, fréquence</p><ul class="tags"><li>Implanter</li></ul></div>
+    </button>
+    <button class="tile" data-open="enreg" data-tags="Concevoir Maintenir Implanter">
+      <div class="cover"><svg class="cov" viewBox="0 0 1080 585" role="img" aria-label="Schéma fonctionnel de l'enregistreur vocal" font-family="IBM Plex Mono, monospace"><rect x="105" y="120" width="135" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="172" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP1</text><text x="172" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conditionnement</text><text x="172" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">du signal</text><rect x="280" y="120" width="170" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="365" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP2</text><text x="365" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conversion</text><text x="365" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">analogique-numérique</text><rect x="615" y="120" width="160" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="695" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP5</text><text x="695" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conversion</text><text x="695" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">numérique-analogique</text><rect x="805" y="130" width="115" height="80" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="862" y="160" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP6</text><text x="862" y="182" text-anchor="middle" font-size="13" fill="var(--ink)">Amplification</text><text x="862" y="201" text-anchor="middle" font-size="13" fill="var(--ink)">de puissance</text><rect x="433" y="262" width="225" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="545" y="292" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP3</text><text x="545" y="314" text-anchor="middle" font-size="13" fill="var(--ink)">Mémoire</text><rect x="433" y="372" width="225" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="545" y="402" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP4</text><text x="545" y="424" text-anchor="middle" font-size="13" fill="var(--ink)">Logique de commande</text><g fill="none" stroke="var(--ink)" stroke-width="2.4"><rect x="38" y="140" width="16" height="30" rx="8" fill="var(--ink)"/><path d="M31 160 a15 15 0 0 0 30 0"/><line x1="46" y1="176" x2="46" y2="186"/></g><g fill="var(--ink)"><path d="M965 160 h14 l20 -16 v56 l-20 -16 h-14 z"/></g><g fill="none" stroke="var(--ink)" stroke-width="2.4"><path d="M1012 160 q10 12 0 24"/><path d="M1022 150 q18 22 0 44"/></g><line x1="62" y1="170" x2="100" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="240" y1="170" x2="275" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="450" y1="170" x2="540" y2="170" stroke="var(--ink)" stroke-width="7"/><line x1="540" y1="170" x2="610" y2="170" stroke="var(--ink)" stroke-width="7" marker-end="url(#arr)"/><line x1="775" y1="170" x2="800" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="920" y1="170" x2="960" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="540" y1="170" x2="540" y2="256" stroke="var(--ink)" stroke-width="7" marker-end="url(#arr)" marker-start="url(#arr)"/><polyline points="470,372 470,345 375,345 375,226" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/><polyline points="620,372 620,345 700,345 700,226" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/><line x1="510" y1="370" x2="510" y2="334" stroke="var(--ink)" stroke-width="8" marker-end="url(#arr)"/><line x1="580" y1="370" x2="580" y2="334" stroke="var(--ink)" stroke-width="4" marker-end="url(#arr)"/><line x1="493" y1="500" x2="493" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="527" y1="500" x2="527" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="562" y1="500" x2="562" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="598" y1="500" x2="598" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><rect x="470" y="500" width="165" height="40" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="493" cy="520" r="11" fill="#e0453a"/><path d="M518 509 l22 11 l-22 11 z" fill="var(--ink)"/><rect x="554" y="509" width="6" height="22" fill="var(--ink)"/><rect x="564" y="509" width="6" height="22" fill="var(--ink)"/><rect x="588" y="509" width="20" height="22" fill="var(--ink)"/><text x="495" y="160" text-anchor="middle" font-size="17" fill="var(--ink)">8</text><text x="575" y="160" text-anchor="middle" font-size="17" fill="var(--ink)">8</text><text x="558" y="236" text-anchor="start" font-size="17" fill="var(--ink)">8</text><text x="362" y="300" text-anchor="middle" font-size="17" fill="var(--ink)">2</text><text x="716" y="300" text-anchor="start" font-size="17" fill="var(--ink)">2</text><text x="497" y="358" text-anchor="end" font-size="17" fill="var(--ink)">17</text><text x="594" y="358" text-anchor="start" font-size="17" fill="var(--ink)">4</text><text x="552" y="568" text-anchor="middle" font-size="15" fill="var(--muted)">Boutons poussoirs : REC, PLAY, PAUSE, RESET</text></svg><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Enregistreur vocal</h3><p>Six fonctions, FPGA et pannes réparées</p><ul class="tags"><li>Concevoir</li><li>Maintenir</li><li>Implanter</li></ul></div>
+    </button>
+        <button class="tile" data-open="station" data-tags="Concevoir Implanter">
+      <div class="cover"><img src="img/poster_station_cover.jpg" alt="Poster de la station de mesure"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Station de mesure</h3><p>Deux capteurs, STM32, liaison série JSON</p><ul class="tags"><li>Concevoir</li><li>Implanter</li></ul></div>
+    </button>
+    <button class="tile" data-open="stm32" data-tags="Concevoir Vérifier Implanter">
+      <div class="cover"><img src="img/stm32_montage.jpg" alt="Montage STM32 avec capteur TMP36 et deux afficheurs 7 segments"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Thermomètre STM32</h3><p>TMP36, afficheurs 7 segments, liaison série</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li><li>Implanter</li></ul></div>
+    </button>
+  </div>
+  <h3 class="grp" id="grpTp">Travaux pratiques</h3>
+  <p class="grpnote">Exercices encadrés en séance : calculs, montages et mesures.</p>
+  <div class="tiles" id="tiles2">
+    <button class="tile" data-open="ad633" data-tags="Concevoir Vérifier">
+      <div class="cover"><svg id="covBode" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Multiplieur AD633</h3><p>Bode, racine carrée, valeur efficace</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="transistors" data-tags="Concevoir">
+      <div class="cover"><div class="typo"><b>BD135<br>BD136</b><span>Émetteur suiveur, Darlington, push-pull</span></div><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Étage de puissance</h3><p>Quatre montages calculés puis associés</p><ul class="tags"><li>Concevoir</li></ul></div>
+    </button>
+        <button class="tile" data-open="filtre" data-tags="Concevoir Vérifier">
+      <div class="cover"><img src="img/tp_filtre_butter.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Filtres d'ordre 6</h3><p>Butterworth, Tchebycheff, Cauer</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="tp16" data-tags="Vérifier">
+      <div class="cover"><div class="typo"><b>RC<br>RL</b><span>Coupure et constante de temps</span></div><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Régime transitoire, 1er ordre</h3><p>RC et RL : τ et coupure</p><ul class="tags"><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="tp17" data-tags="Vérifier">
+      <div class="cover"><img src="img/tp_o2_m02.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Régime transitoire, 2e ordre</h3><p>Amortissement et pulsation propre</p><ul class="tags"><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="numer" data-tags="Vérifier">
+      <div class="cover"><img src="img/tp_num_escalier.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Numérisation d'un signal</h3><p>Échantillonnage, FFT, repliement</p><ul class="tags"><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="strejc" data-tags="Concevoir Vérifier">
+      <div class="cover"><img src="img/tp_strejc_modele.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Identification de Strejc</h3><p>Modèle, marges, correcteurs</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="pi" data-tags="Concevoir Vérifier">
+      <div class="cover"><img src="img/tp_pi_integ.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Correction P et PI</h3><p>Premier puis second ordre</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="serrure" data-tags="Implanter Vérifier">
+      <div class="cover"><img src="img/tp_ser_fonc.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Serrure en VHDL</h3><p>Clavier 4×4, afficheur 7 segments</p><ul class="tags"><li>Implanter</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="i2c" data-tags="Implanter Vérifier">
+      <div class="cover"><img src="img/tp_i2c_trame.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Bus I2C</h3><p>Scanner et capteur MCP9808</p><ul class="tags"><li>Implanter</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="reseau" data-tags="Vérifier">
+      <div class="cover"><img src="img/tp_net_plan.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Réseau et cybersécurité</h3><p>Wireshark, DHCP, failles</p><ul class="tags"><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="turnover" data-tags="Maintenir">
+      <div class="cover"><img src="img/tp_turn_plan.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Réseau « Turnover »</h3><p>Plan physique sans documentation</p><ul class="tags"><li>Maintenir</li></ul></div>
+    </button>
+        <button class="tile" data-open="feux" data-tags="Implanter Maintenir">
+      <div class="cover"><img src="img/feux_maquette.jpg" alt="Maquette du carrefour à feux"><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Feux de carrefour</h3><p>Automate WAGO, Ladder, six états</p><ul class="tags"><li>Implanter</li><li>Maintenir</li></ul></div>
+    </button>
+    <button class="tile" data-open="ascenseur" data-tags="Implanter Vérifier">
+      <div class="cover"><img src="img/asc_grafcet_init.jpg" alt=""><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Ascenseur</h3><p>Automate WAGO, Grafcets, supervision</p><ul class="tags"><li>Implanter</li><li>Vérifier</li></ul></div>
+    </button>
+    <button class="tile" data-open="embarque" data-tags="Implanter">
+      <div class="cover"><div class="typo"><b>STM32<br>VHDL</b><span>Firmware, FPGA, robot ECE</span></div><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Systèmes embarqués</h3><p>Serrure FPGA, fréquencemètre, firmware, robot</p><ul class="tags"><li>Implanter</li></ul></div>
+    </button>
+  </div>
+</section>
+
+<section class="blk" id="competences">
+  <h2>Mes <em>compétences</em></h2>
+  <p class="intro">Mon niveau, ma limite et mes preuves, pour chaque compétence.</p>
+  <div class="cgrid">
+    <article class="comp-card">
+      <p class="kicker">Compétence 1 · niveau visé 2</p>
+      <h3><em>Concevoir</em> en fiabilisant les solutions</h3>
+      <p class="statement">« J'ai appris à concevoir car j'ai dimensionné des étages, chiffré leurs limites et choisi des valeurs de composants pour un cahier des charges. »</p>
+      <ul class="ac"><li>Proposer des solutions techniques liées à l'analyse fonctionnelle</li><li>Dérisquer les solutions retenues</li></ul>
+      <div class="eval"><h3>Auto-évaluation</h3>
+        <div class="meter" aria-label="Niveau : Acquis"><span>Non traité</span><span>Insuffisant</span><span>À améliorer</span><span class="on">Acquis</span><span>Maîtrisé</span><span>Expert</span></div>
+        <p><strong>Ce que je peux dire.</strong> Je sais dimensionner un étage, justifier mes valeurs par le calcul, vérifier mon choix en simulation et chiffrer le coût de la carte. Je l'ai fait pour mes deux cartes capteurs, en binôme.</p>
+        <p><strong>Ma limite.</strong> Je n'ai pas encore conduit d'étude à partir du cahier des charges d'un vrai client, ni pensé la fabrication en série ni les normes. C'est le progrès que je vise en stage.</p></div>
+      <p class="lbl">Preuves</p>
+      <ul class="proofs"><li><button data-open="lum">Capteur de luminosité</button></li><li><button data-open="temp">Capteur de température</button></li><li><button data-open="enreg">Enregistreur vocal</button></li><li><button data-open="transistors">Étage de puissance</button></li><li><button data-open="ad633">Multiplieur AD633</button></li><li><button data-open="stm32">Thermomètre STM32</button></li><li><button data-open="filtre">Filtres d'ordre 6</button></li><li><button data-open="strejc">Identification de Strejc</button></li><li><button data-open="pi">Correction P et PI</button></li><li><button data-open="station">Station de mesure</button></li><li><button data-open="multimetre">Carte multimètre</button></li></ul>
+    </article>
+    <article class="comp-card">
+      <p class="kicker">Compétence 2 · niveau visé 2</p>
+      <h3><em>Vérifier</em> par un protocole de tests</h3>
+      <p class="statement">« J'ai appris à vérifier car j'ai mesuré, comparé à la théorie et chiffré mes écarts. »</p>
+      <ul class="ac"><li>Identifier les tests et mesures à mettre en place</li><li>Certifier le fonctionnement d'un équipement</li></ul>
+      <div class="eval"><h3>Auto-évaluation</h3>
+        <div class="meter" aria-label="Niveau : Acquis"><span>Non traité</span><span>Insuffisant</span><span>À améliorer</span><span class="on">Acquis</span><span>Maîtrisé</span><span>Expert</span></div>
+        <p><strong>Ce que je peux dire.</strong> Je construis un plan de test (structure puis fonctions), je relève les mesures, je les compare à la théorie, je chiffre l'écart et j'en tire une conclusion ou une limite d'usage.</p>
+        <p><strong>Ma limite.</strong> Je ne calcule pas encore d'incertitudes de mesure et je n'ai pas intégré de normes ni d'enjeux réglementaires dans mes protocoles. Ma calibration de la carte de température est restée en simulation. Je n'ai pas réalisé la partie division du TP multiplieur faute de temps.</p></div>
+      <p class="lbl">Preuves</p>
+      <ul class="proofs"><li><button data-open="lum">Capteur de luminosité</button></li><li><button data-open="temp">Capteur de température</button></li><li><button data-open="ad633">Multiplieur AD633</button></li><li><button data-open="stm32">Thermomètre STM32</button></li><li><button data-open="filtre">Filtres d'ordre 6</button></li><li><button data-open="tp16">Régime 1er ordre</button></li><li><button data-open="tp17">Régime 2e ordre</button></li><li><button data-open="numer">Numérisation</button></li><li><button data-open="strejc">Strejc</button></li><li><button data-open="pi">Correction P et PI</button></li><li><button data-open="i2c">Bus I2C</button></li><li><button data-open="reseau">Audit réseau</button></li><li><button data-open="serrure">Serrure VHDL</button></li></ul>
+    </article>
+    <article class="comp-card">
+      <p class="kicker">Compétence 3 · niveau visé 1</p>
+      <h3><em>Maintenir</em> en opération</h3>
+      <p class="statement">« J'ai appris à maintenir car j'ai remonté la chaîne fonction par fonction jusqu'à la cause de la panne. »</p>
+      <ul class="ac"><li>Exécuter une opération de maintenance corrective</li><li>Diagnostiquer un dysfonctionnement</li><li>Identifier la cause racine</li></ul>
+      <div class="eval"><h3>Auto-évaluation</h3>
+        <div class="meter" aria-label="Niveau : Acquis"><span>Non traité</span><span>Insuffisant</span><span>À améliorer</span><span class="on">Acquis</span><span>Maîtrisé</span><span>Expert</span></div>
+        <p><strong>Ce que je peux dire.</strong> Je diagnostique méthodiquement, je remonte à la cause et je répare. J'ai trouvé seul les pannes de l'examen en regardant les sorties de chaque fonction.</p>
+        <p><strong>Ma limite.</strong> Je n'ai fait que de la maintenance corrective sur mes propres montages. Ma procédure de contrôle sert pour mes cartes, mais je n'ai pas rédigé de procédure de maintenance réutilisable, ni travaillé la maintenance préventive ou améliorative, ni la communication avec un client ou une équipe d'exploitation.</p></div>
+      <p class="lbl">Preuves</p>
+      <ul class="proofs"><li><button data-open="enreg">Enregistreur vocal (pannes réparées)</button></li><li><button data-open="lum">Capteur de luminosité</button></li><li><button data-open="temp">Capteur de température</button></li><li><button data-open="turnover">Réseau Turnover</button></li><li><button data-open="feux">Feux de carrefour</button></li><li><button data-open="ascenseur">Ascenseur</button></li></ul>
+    </article>
+    <article class="comp-card">
+      <p class="kicker">Compétence 4 (parcours ESE) · niveau visé 1</p>
+      <h3><em>Implanter</em> un système</h3>
+      <p class="statement">« J'ai appris à implanter car j'ai réalisé des cartes et des montages en suivant un schéma, puis vérifié qu'ils répondent à ce qui était demandé. »</p>
+      <ul class="ac"><li>Appliquer une procédure pour implanter les composants</li><li>Évaluer la conformité du système</li></ul>
+      <div class="eval"><h3>Auto-évaluation</h3>
+        <div class="meter" aria-label="Niveau : Acquis"><span>Non traité</span><span>Insuffisant</span><span>À améliorer</span><span class="on">Acquis</span><span>Maîtrisé</span><span>Expert</span></div>
+        <p><strong>Ce que je peux dire.</strong> Je sais appliquer un schéma, souder, câbler et contrôler que le résultat fonctionne comme prévu.</p>
+        <p><strong>Ma limite.</strong> Je n'ai pas encore travaillé avec une démarche qualité formelle (plan de contrôle, traçabilité) ni accompagné un client lors d'une mise en service.</p></div>
+      <p class="lbl">Preuves</p>
+      <ul class="proofs"><li><button data-open="lum">Capteur de luminosité</button></li><li><button data-open="temp">Capteur de température</button></li><li><button data-open="multimetre">Carte multimètre</button></li><li><button data-open="enreg">Enregistreur vocal</button></li><li><button data-open="embarque">Systèmes embarqués</button></li><li><button data-open="stm32">Thermomètre STM32</button></li><li><button data-open="serrure">Serrure VHDL</button></li><li><button data-open="i2c">Bus I2C</button></li><li><button data-open="feux">Feux de carrefour</button></li><li><button data-open="station">Station de mesure</button></li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="blk" id="suite" style="padding-bottom:64px">
+  <h2>Limites et <em>suite</em></h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Ce que je ne maîtrise pas encore</h3>
+      <ul>
+        <li>Métrologie : étalonnage et incertitudes.</li>
+        <li>Automates, supervision, LabVIEW.</li>
+        <li>Normes et contexte réglementaire.</li>
+        <li>Expérience en entreprise.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Ce que je prépare</h3>
+      <ul>
+        <li>Un stage de 10 semaines, avril à juin 2027, en électronique, mesure ou systèmes embarqués.</li>
+        <li>Une alternance en BUT3 à partir de septembre 2027.</li>
+        <li>Ajouter les incertitudes de mesure à mes protocoles, et tester sur la carte réelle ce que je n'ai fait qu'en simulation.</li>
+      </ul>
+    </article>
+  </div>
+  <p class="note">Rayan Gaoua · BUT GEII 2e année, CY Cergy Paris Université · rayan.gaoua92@gmail.com · <a href="https://www.linkedin.com/in/mohamed-rayan-gaoua-735836369">LinkedIn</a></p>
+</section>
+
+</main>
+
+<dialog class="sheet" id="sheet" aria-label="Projet">
+  <div class="sheet-in">
+    <div class="sheet-bar"><button type="button" id="shClose">Fermer</button><span class="pos" id="shPos"></span></div>
+    <div class="sheet-body" id="shBody"></div>
+    <div class="sheet-foot"><button type="button" id="shPrev"></button><button type="button" id="shNext" style="text-align:right"></button></div>
+  </div>
+</dialog>
+
+<div id="store" hidden>
+
+<article id="proj-lum" hidden data-title="Capteur de luminosité" data-sub="SAÉ S2 (BUT1) · en binôme avec Rishane Mohamed · mars à mai 2026">
+  <ul class="ac"><li>Concevoir : proposer des solutions, dérisquer par simulation</li><li>Vérifier : identifier les tests et certifier le fonctionnement</li><li>Maintenir : corriger et trouver la cause</li><li>Implanter : appliquer une procédure, évaluer la conformité</li></ul>
+  <h3 class="sec">Concevoir</h3>
+  <p>Besoin : mesurer de 0 à 4000 lux avec une alimentation de 3,3 V. Chaîne choisie : photodiode SFH 229 et résistance de 1 MΩ pour passer du courant à la tension, suiveur MCP6022 pour isoler, filtre passe-bas du 2e ordre, second suiveur en sortie.</p>
+  <ul>
+    <li>Filtre : f<sub>0</sub> = 1 / (2πRC) = 10 Hz avec R = 100 kΩ, donc C = 159 nF calculé, 150 nF monté (valeur normalisée).</li>
+    <li>La simulation sous Proteus donne environ −10 dB à 10 Hz et −40 dB à 100 Hz : le bruit à 100 Hz est bien atténué.</li>
+    <li>Détection de la carte : R = 100 Ω et 100 kΩ calculées pour que l'entrée du microcontrôleur lise un niveau franc (plus de 3 V).</li>
+    <li>Coût de la carte : 7,91 € (nomenclature chiffrée).</li>
+  </ul>
+  <div class="two">
+    <figure class="fig"><img src="img/schema_lum.png" alt="Schéma du capteur de luminosité sous Proteus" loading="lazy"><figcaption>Schéma Proteus : photodiode, suiveur, filtre RC-RC, suiveur</figcaption></figure>
+    <figure class="fig"><img src="img/simu_filtre_lum.png" alt="Simulation de la réponse en fréquence du filtre passe-bas" loading="lazy"><figcaption>Simulation du filtre : gain en dB de 10 mHz à 1 MHz</figcaption></figure>
+  </div>
+  <h3 class="sec">Vérifier</h3>
+  <p>Même protocole en deux phases que pour le capteur de température (structure puis fonctions). Les cinq résistances sont à moins de 1,3 % de leur valeur théorique. Après l'ajout du MCP6022 et du filtre, V<sub>mes</sub> est stable à environ 248 mV, alors que la tension avant filtrage, d'environ 276 mV, montrait des ondulations.</p>
+  <p><strong>Caractérisation :</strong> luxmètre placé près de la photodiode, lampe à intensité variable, 15 points de mesure.</p>
+  <div id="luxChart"></div>
+  <p>La tension monte avec la luminosité de façon presque linéaire. Ma droite de régression donne lux = 1145,8 × V + 53,1 (je retrouve le résultat du rapport), avec R² = 0,995. L'écart maximal entre un point et la droite est de 143 lux, soit environ 5 % de la valeur la plus haute mesurée (3000 lux). Une augmentation de 1 V correspond donc à environ 1146 lux.</p>
+  <p class="note">Les mesures viennent d'une lampe et d'un seul luxmètre, sans calcul d'incertitude. La non-linéarité vient peut-être de la lampe elle-même, ce que je n'ai pas vérifié.</p>
+  <h3 class="sec">Maintenir</h3>
+  <p>L'inspection visuelle a révélé une soudure défectueuse sur la patte 1 du condensateur C2, qui pouvait donner un mauvais contact électrique. J'ai dessoudé puis ressoudé le condensateur, et la carte a été validée.</p>
+  <h3 class="sec">Implanter</h3>
+  <p>Routage sous Proteus : pastilles 90-30 pour les composants traversants, pastilles STD-DIL pour l'amplificateur opérationnel, pistes à environ 40° sans angle droit. Carte fabriquée, soudée puis contrôlée.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/typon_lum.png" alt="Typon de la carte de luminosité" loading="lazy"><figcaption>Typon de la carte</figcaption></figure>
+    <figure class="fig"><img src="img/carte_lum.jpg" alt="Carte de luminosité soudée" loading="lazy"><figcaption>Carte soudée</figcaption></figure>
+  </div>
+</article>
+
+<article id="proj-temp" hidden data-title="Capteur de température" data-sub="SAÉ S2 (BUT1) · en binôme avec Rishane Mohamed · mars 2026">
+  <ul class="ac"><li>Concevoir : proposer des solutions, dérisquer par simulation</li><li>Vérifier : identifier les tests et certifier le fonctionnement</li><li>Maintenir : corriger et trouver la cause</li><li>Implanter : appliquer une procédure, évaluer la conformité</li></ul>
+  <h3 class="sec">Concevoir</h3>
+  <p>Principe : la tension d'une diode 1N914 polarisée à 0,3 mA varie avec la température. Un suiveur isole la diode, puis un amplificateur inverseur met le signal à l'échelle du microcontrôleur.</p>
+  <ul>
+    <li>Polarisation : (3,3 − 0,55) / 0,3 mA ≈ 9,2 kΩ, soit 10 kΩ en valeur normalisée.</li>
+    <li>Gain : R<sub>3</sub> / R<sub>2</sub> = 100 kΩ / 2 kΩ = 50, soit environ 34 dB.</li>
+    <li>Deux condensateurs (15 nF en contre-réaction, 330 nF sur la référence) coupent vers 100 Hz.</li>
+    <li>Coût de la carte : 6,65 € (nomenclature chiffrée).</li>
+  </ul>
+  <figure class="fig"><img src="img/schema_temp.png" alt="Schéma du capteur de température sous Proteus" loading="lazy"><figcaption>Schéma Proteus : diode, suiveur, amplificateur inverseur, filtres</figcaption></figure>
+  <h3 class="sec">Vérifier</h3>
+  <p>J'ai découpé le test en deux phases. <strong>Structure</strong> : inspection visuelle, qualité de chaque soudure, continuité au multimètre, valeur mesurée de chaque résistance comparée à la théorie, absence de court-circuit hors tension. <strong>Fonctions</strong> : alimentation 3,3 V sur tous les points, tensions de référence, puis comportement du capteur.</p>
+  <div class="scroll"><table><thead><tr><th>Résistance</th><th>Théorique</th><th>Mesurée</th><th>Écart</th></tr></thead><tbody>
+    <tr><td>R1</td><td>9,1 kΩ</td><td>8,9 kΩ</td><td>−2,19 %</td></tr>
+    <tr><td>R2</td><td>2 kΩ</td><td>1,99 kΩ</td><td>−0,5 %</td></tr>
+    <tr><td>R3</td><td>100 kΩ</td><td>99,7 kΩ</td><td>−0,1 %</td></tr>
+    <tr><td>R4</td><td>10 kΩ</td><td>9,8 kΩ</td><td>−1,1 %</td></tr>
+    <tr><td>R5</td><td>10 kΩ</td><td>9,9 kΩ</td><td>−0,1 %</td></tr>
+    <tr><td>R6</td><td>100 Ω</td><td>99,7 Ω</td><td>−0,3 %</td></tr>
+    <tr><td>R7</td><td>100 Ω</td><td>101,2 Ω</td><td>+1,2 %</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>V<sub>com</sub> mesurée à 555 mV pour une attente de 500 mV, et tension de diode V<sub>d1</sub> mesurée à 580 mV pour environ 550 mV attendus.</li>
+    <li>La calibration à 20 °C (V<sub>com</sub> = 1,18 V donne V<sub>s</sub> = 2 V) a été faite <strong>en simulation sous Proteus</strong>, pas sur la carte réelle.</li>
+  </ul>
+  <h3 class="sec">Maintenir</h3>
+  <p>L'inspection visuelle a révélé une soudure défectueuse sur la patte 1 de la résistance R1. Une fois la soudure refaite, le capteur a retrouvé son plein fonctionnement, ce qui confirme que c'était l'origine de la panne.</p>
+  <h3 class="sec">Implanter</h3>
+  <p>Même méthode de routage que pour la carte de luminosité : pastilles 90-30 et STD-DIL, pistes à environ 40°.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/typon_temp.png" alt="Typon de la carte de température" loading="lazy"><figcaption>Typon de la carte</figcaption></figure>
+    <figure class="fig"><img src="img/carte_temp.jpg" alt="Carte de température soudée" loading="lazy"><figcaption>Carte soudée</figcaption></figure>
+  </div>
+</article>
+
+<article id="proj-ad633" hidden data-title="Multiplieur AD633" data-sub="TP multiplieur · en binôme avec Mosshab Veiga · 02/12/2026">
+  <ul class="ac"><li>Vérifier : identifier les tests et mesures</li><li>Concevoir : proposer une solution technique</li></ul>
+  <h3 class="sec">Vérifier : réponse en fréquence</h3>
+  <p>Montage : X = +10 V, sinusoïde de 2 V crête à crête sur Y, donc S = X·Y/10 = Y. J'ai relevé le gain et la phase de 1 kHz à 3 MHz à l'oscilloscope.</p>
+  <div class="two"><div id="bodeG"></div><div id="bodeP"></div></div>
+  <p>La sortie suit l'entrée jusqu'à 100 kHz, monte de +1,36 dB vers 700 kHz, puis le gain chute (−18 dB à 3 MHz) avec une phase qui tend vers −180°. C'est un passe-bas du second ordre. Le déphasage de −90° vers 930 kHz donne f<sub>0</sub> ≈ 0,93 MHz. La surtension D = 1,36 dB donne Q = 1,17 puis un amortissement m ≈ 0,49.</p>
+  <div class="scroll"><table><thead><tr><th>Grandeur</th><th>Binôme pair (1.1)</th><th>Notre binôme (1.2)</th><th>Écart</th></tr></thead><tbody>
+    <tr><td>m</td><td>0,48</td><td>0,49</td><td>2 %</td></tr>
+    <tr><td>f<sub>0</sub></td><td>897 kHz</td><td>930 kHz</td><td>3,7 %</td></tr>
+  </tbody></table></div>
+  <p class="note">Deux méthodes différentes (créneau et réponse en fréquence) donnent des valeurs proches. Conclusion pratique : pour un résultat juste, il faut rester sous 100 kHz environ.</p>
+  <h3 class="sec">Vérifier : extracteur de racine carrée</h3>
+  <p>AD633 dans la boucle d'un TL081 : V = √(10·Ve).</p>
+  <div class="scroll"><table><thead><tr><th>Ve (V)</th><th>V théo.</th><th>V mesurée</th><th>Écart</th></tr></thead><tbody>
+    <tr><td>2,5</td><td>5</td><td>4,895</td><td>−2,1 %</td></tr>
+    <tr><td>3,6</td><td>6</td><td>5,862</td><td>−2,3 %</td></tr>
+    <tr><td>4,9</td><td>7</td><td>6,850</td><td>−2,1 %</td></tr>
+    <tr><td>6,4</td><td>8</td><td>7,832</td><td>−2,1 %</td></tr>
+    <tr><td>8,1</td><td>9</td><td>8,882</td><td>−1,3 %</td></tr>
+    <tr><td>10</td><td>10</td><td>9,902</td><td>−0,9 %</td></tr>
+  </tbody></table></div>
+  <p class="note">J'ai aussi tracé V = f(Ve) en mode XY avec un triangle de 0,1 à 10 V à 100 Hz. J'ai établi la relation par le calcul : 10V² + V − 100Ve = 0, d'où V = √(10·Ve) quand Ve ≫ 0,25 mV.</p>
+  <h3 class="sec">Vérifier et concevoir : valeur efficace vraie (RMS)</h3>
+  <p>Concevoir : j'ai choisi R = 160 kΩ et C = 1 µF, soit f<sub>c</sub> = 1 / (2πRC) ≈ 0,99 Hz. Cette fréquence est très inférieure à celle des signaux (200 Hz à 1 kHz), donc le filtre ne garde que la valeur moyenne de V₁². Un suiveur TL081 évite de charger le filtre.</p>
+  <div class="scroll"><table><thead><tr><th>Signal</th><th>Théo.</th><th>V</th><th>Vrms scope</th></tr></thead><tbody>
+    <tr><td>Sinus 3 V, 1 kHz</td><td>2,12</td><td>2,11</td><td>2,07</td></tr>
+    <tr><td>Sinus 4 V + 1 V</td><td>3</td><td>2,99</td><td>2,94</td></tr>
+    <tr><td>Carré 3 V</td><td>3</td><td>3,02</td><td>2,95</td></tr>
+    <tr><td>Carré 3 V + 2 V</td><td>3,61</td><td>3,63</td><td>3,54</td></tr>
+    <tr><td>Triangle 3 V</td><td>1,73</td><td>1,74</td><td>1,68</td></tr>
+    <tr><td>Triangle 4 V + 2 V</td><td>3,06</td><td>3,05</td><td>2,99</td></tr>
+  </tbody></table></div>
+  <p class="note">Le montage mesure bien la valeur efficace, avec ou sans offset. L'écart de 2 à 3 % vient de la précision des AD633. Je n'ai pas réalisé la partie division du TP faute de temps.</p>
+</article>
+
+<article id="proj-enreg" hidden data-title="Enregistreur vocal" data-sub="SAÉ S3 · Quartus II 13.0 SP1 · carte DE1 (Cyclone II)">
+  <ul class="ac"><li>Concevoir : proposer des solutions techniques</li><li>Maintenir : diagnostiquer, trouver la cause racine, réparer</li><li>Implanter : appliquer une procédure, évaluer la conformité</li></ul>
+  <h3 class="sec">Schéma fonctionnel</h3>
+  <figure class="fig diag"><svg class="fsvg" viewBox="0 0 1080 585" role="img" aria-label="Schéma fonctionnel global de l'enregistreur vocal" font-family="IBM Plex Mono, monospace"><rect x="105" y="120" width="135" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="172" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP1</text><text x="172" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conditionnement</text><text x="172" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">du signal</text><rect x="280" y="120" width="170" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="365" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP2</text><text x="365" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conversion</text><text x="365" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">analogique-numérique</text><rect x="615" y="120" width="160" height="100" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="695" y="150" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP5</text><text x="695" y="172" text-anchor="middle" font-size="13" fill="var(--ink)">Conversion</text><text x="695" y="191" text-anchor="middle" font-size="13" fill="var(--ink)">numérique-analogique</text><rect x="805" y="130" width="115" height="80" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="862" y="160" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP6</text><text x="862" y="182" text-anchor="middle" font-size="13" fill="var(--ink)">Amplification</text><text x="862" y="201" text-anchor="middle" font-size="13" fill="var(--ink)">de puissance</text><rect x="433" y="262" width="225" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="545" y="292" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP3</text><text x="545" y="314" text-anchor="middle" font-size="13" fill="var(--ink)">Mémoire</text><rect x="433" y="372" width="225" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><text x="545" y="402" text-anchor="middle" font-weight="700" font-size="19" fill="var(--signal)">FP4</text><text x="545" y="424" text-anchor="middle" font-size="13" fill="var(--ink)">Logique de commande</text><g fill="none" stroke="var(--ink)" stroke-width="2.4"><rect x="38" y="140" width="16" height="30" rx="8" fill="var(--ink)"/><path d="M31 160 a15 15 0 0 0 30 0"/><line x1="46" y1="176" x2="46" y2="186"/></g><g fill="var(--ink)"><path d="M965 160 h14 l20 -16 v56 l-20 -16 h-14 z"/></g><g fill="none" stroke="var(--ink)" stroke-width="2.4"><path d="M1012 160 q10 12 0 24"/><path d="M1022 150 q18 22 0 44"/></g><line x1="62" y1="170" x2="100" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="240" y1="170" x2="275" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="450" y1="170" x2="540" y2="170" stroke="var(--ink)" stroke-width="7"/><line x1="540" y1="170" x2="610" y2="170" stroke="var(--ink)" stroke-width="7" marker-end="url(#arr)"/><line x1="775" y1="170" x2="800" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="920" y1="170" x2="960" y2="170" stroke="var(--ink)" stroke-width="3" marker-end="url(#arr)"/><line x1="540" y1="170" x2="540" y2="256" stroke="var(--ink)" stroke-width="7" marker-end="url(#arr)" marker-start="url(#arr)"/><polyline points="470,372 470,345 375,345 375,226" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/><polyline points="620,372 620,345 700,345 700,226" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/><line x1="510" y1="370" x2="510" y2="334" stroke="var(--ink)" stroke-width="8" marker-end="url(#arr)"/><line x1="580" y1="370" x2="580" y2="334" stroke="var(--ink)" stroke-width="4" marker-end="url(#arr)"/><line x1="493" y1="500" x2="493" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="527" y1="500" x2="527" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="562" y1="500" x2="562" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><line x1="598" y1="500" x2="598" y2="444" stroke="var(--ink)" stroke-width="2.4" marker-end="url(#arr)"/><rect x="470" y="500" width="165" height="40" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="493" cy="520" r="11" fill="#e0453a"/><path d="M518 509 l22 11 l-22 11 z" fill="var(--ink)"/><rect x="554" y="509" width="6" height="22" fill="var(--ink)"/><rect x="564" y="509" width="6" height="22" fill="var(--ink)"/><rect x="588" y="509" width="20" height="22" fill="var(--ink)"/><text x="495" y="160" text-anchor="middle" font-size="17" fill="var(--ink)">8</text><text x="575" y="160" text-anchor="middle" font-size="17" fill="var(--ink)">8</text><text x="558" y="236" text-anchor="start" font-size="17" fill="var(--ink)">8</text><text x="362" y="300" text-anchor="middle" font-size="17" fill="var(--ink)">2</text><text x="716" y="300" text-anchor="start" font-size="17" fill="var(--ink)">2</text><text x="497" y="358" text-anchor="end" font-size="17" fill="var(--ink)">17</text><text x="594" y="358" text-anchor="start" font-size="17" fill="var(--ink)">4</text><text x="552" y="568" text-anchor="middle" font-size="15" fill="var(--muted)">Boutons poussoirs : REC, PLAY, PAUSE, RESET</text></svg><figcaption>Les flèches donnent le sens des échanges. Le bus de 8 bits de la mémoire (FP3) est bidirectionnel : le CAN y écrit (REC), le CNA y lit (PLAY). La logique de commande (FP4) reçoit les 4 boutons et pilote le CAN, la mémoire (adresses sur 17 bits et 4 commandes) et le CNA.</figcaption></figure>
+  <h3 class="sec">Concevoir</h3>
+  <p>Chaîne complète : amplification et décalage du micro (FP1), convertisseur analogique-numérique, mémoire, logique de commande, convertisseur numérique-analogique, amplificateur de puissance (FP6). J'ai remplacé la mémoire et la logique par un schéma Quartus.</p>
+  <ul>
+    <li>Horloge de 10 kHz : compteur modulo 2500 puis bascule T.</li>
+    <li>Commandes REC et PLAY mémorisées par des bascules D, remise à zéro par KEY0.</li>
+    <li>Compteur d'adresses de 18 bits : durée calculée 2<sup>17</sup> / 10 kHz ≈ 13,1 s.</li>
+    <li>Commande REC testée sur la carte (LEDR).</li>
+  </ul>
+  <p class="note">La durée de 13,1 s est calculée, pas encore chronométrée.</p>
+  <h3 class="sec">Maintenir : ma méthode</h3>
+  <p>Quand le son ne sort pas correctement, j'observe à l'oscilloscope la sortie de chaque fonction principale, de l'entrée vers le haut-parleur : amplification et décalage du micro, convertisseur analogique-numérique, logique, convertisseur numérique-analogique, amplificateur de puissance. Le premier endroit où le signal disparaît, devient plat ou faux me dit que la panne est juste avant. Je vérifie ensuite l'alimentation, les résistances, les fils et les condensateurs de cet étage.</p>
+  <p class="note">Piège rencontré : une sonde réglée en 1X au lieu de 10X faussait mes mesures. Je vérifie maintenant le réglage de la sonde et la masse avant de conclure.</p>
+  <h3 class="sec">Maintenir : pannes trouvées et réparées</h3>
+  <div class="scroll"><table class="txt"><thead><tr><th>Où</th><th>Panne</th><th>Effet sur le montage</th><th>Réparation</th></tr></thead><tbody>
+    <tr><td>FP1</td><td>Condensateur polarisé monté à l'envers</td><td>Son continu, VIN du convertisseur constante</td><td>Remis dans le bon sens</td></tr>
+    <tr><td>FP1</td><td>Résistance du pont de décalage vers +3,3 V débranchée</td><td>0 V au repos au lieu de 1,65 V, son saturé</td><td>Résistance rebranchée</td></tr>
+    <tr><td>Logique</td><td>Entrée R\ de la bascule reliée à une entrée de porte NOR</td><td>Bascule qui ne mémorise pas la commande</td><td>Câblage corrigé</td></tr>
+    <tr><td>Logique</td><td>Horloge prise sur le condensateur et non sur la sortie de l'oscillateur</td><td>Pas d'horloge propre pour le compteur</td><td>Fil déplacé</td></tr>
+    <tr><td>Compteur</td><td>Broche CET (10) du 1er compteur laissée en l'air</td><td>Comptage instable</td><td>Broche reliée</td></tr>
+    <tr><td>CAN</td><td>Fil de VIN placé avant le condensateur de liaison</td><td>Signal non centré, sons écrêtés</td><td>Fil déplacé</td></tr>
+    <tr><td>CNA</td><td>Sortie OUT2 non reliée à la masse</td><td>Sortie déformée</td><td>Reliée à la masse</td></tr>
+    <tr><td>Chaîne</td><td>Condensateur de liaison débranché</td><td>Le signal ne passe pas d'un étage à l'autre</td><td>Rebranché</td></tr>
+  <tr><td>FP6</td><td>Base du 2N2222 non reliée à la sortie du TL081</td><td>Alternance positive absente, TL081 saturé à +7 V</td><td>Fil remis entre les deux bases</td></tr>
+  </tbody></table></div>
+  <p class="note">Les effets décrits sont ceux que provoque chaque panne sur le circuit.</p>
+  <h3 class="sec">Maintenir : la panne du push-pull en détail</h3>
+  <p><strong>Symptôme.</strong> En lecture, la tension de sortie V<sub>s</sub> ne montrait qu'une partie de la sinusoïde, et le TL081 saturait à environ +7 V.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/oscillo_pushpull_defaut.jpg" alt="Oscilloscope : sortie Vs déformée, alternance positive absente" loading="lazy"><figcaption>Avant réparation : jaune = entrée (400 Hz), bleu = V<sub>s</sub>. L'alternance positive manque.</figcaption></figure>
+    <figure class="fig"><img src="img/oscillo_pushpull_repare.jpg" alt="Oscilloscope : sortie Vs sinusoïdale complète à 399 Hz" loading="lazy"><figcaption>Après réparation : V<sub>s</sub> est une sinusoïde entière à 399 Hz, comme l'entrée.</figcaption></figure>
+  </div>
+  <p><strong>Diagnostic.</strong> J'ai mesuré les deux bases du push-pull. Base du 2N2907 : grand créneau de 0 à +7 V, la sortie du TL081. Base du 2N2222 : petit signal d'environ ±1 V avec des pics. Si les deux bases étaient reliées, j'aurais vu le même signal aux deux endroits. La base du 2N2222 était donc en l'air.</p>
+  <p><strong>Cause racine.</strong> La base du transistor NPN (2N2222) n'était pas reliée à la sortie du TL081. La branche haute du push-pull ne conduisait plus, donc l'alternance positive manquait.</p>
+  <p><strong>Réparation et contrôle.</strong> Hors tension, j'ai vérifié l'absence de continuité entre les deux bases au multimètre, puis j'ai remis le fil entre les deux bases. Sous tension en PLAY, V<sub>s</sub> est redevenue une sinusoïde complète à 399 Hz.</p>
+  <p class="note">L'aspect un peu épais de la trace bleue vient des marches du convertisseur numérique-analogique (10 000 échantillons par seconde). Je n'ai pas encore refait le test final complet avec le micro et le haut-parleur.</p>
+  <h3 class="sec">Implanter : validation des signaux sur le FPGA</h3>
+  <p>Les signaux de commande de la carte DE1 sortent par une nappe vers un adaptateur fait main sur plaque. Je ne connaissais pas le brochage, donc je l'ai retrouvé à l'oscilloscope : le repère 3,3 V fixe la numérotation, puis j'ai cherché l'horloge.</p>
+  <figure class="fig"><img src="img/montage_fpga.jpg" alt="Carte DE1 reliée par une nappe à l'adaptateur sur plaque, sonde d'oscilloscope posée" loading="lazy" style="max-height:520px;width:auto;max-width:100%"><figcaption>Montage : carte DE1, nappe, adaptateur fait main sur plaque, sonde d'oscilloscope.</figcaption></figure>
+  <ul>
+    <li>Horloge CLK10K (broche 7 du connecteur) : carré de 0 à 3,3 V, 3,4 V crête à crête mesuré, 10,00 kHz.</li>
+    <li>CAN_RD_N et CAN_CONVST_N : carré à 10 kHz en REC, ligne plate à 3,3 V en PLAY. C'est le résultat attendu de WRITE = NAND(CLK10K, REC), et les deux signaux se comportent de la même façon.</li>
+  </ul>
+  <p class="note">Pièges rencontrés : réglage 1X ou 10X de la sonde différent de celui affiché à l'écran, mauvais contact qui donnait seulement 200 mV de diaphonie, et niveau de trigger (−360 mV) sous le signal. Je n'ai pas encore relevé CAN_CS_N, CNA_CS_N et CNA_WR_N.</p>
+  <h3 class="sec">Implanter</h3>
+  <p>Câblage des fonctions FP1 à FP6 selon les schémas, avec contrôle de chaque étage à l'oscilloscope. Amplificateur de puissance en classe AB : TL081 inverseur, Darlington 2N2222 + BD135 et 2N2907 + BD140, résistances de 1,5 Ω, alimentation ±10 V, haut-parleur de 4 Ω.</p>
+  <div class="ph">Photo à ajouter : enregistreur vocal câblé</div>
+</article>
+
+<article id="proj-transistors" hidden data-title="Étage de puissance push-pull" data-sub="TP transistors · calculs">
+  <ul class="ac"><li>Concevoir : proposer des solutions techniques</li></ul>
+  <h3 class="sec">Concevoir</h3>
+  <p>J'ai étudié quatre montages avant de les associer : NPN seul (BD135), Darlington NPN (2N2222 + BD135), PNP seul (BD136) et Darlington PNP. Pour chacun, j'ai calculé la tension de sortie maximale, le courant et le courant de base.</p>
+  <div class="scroll"><table><thead><tr><th>Montage</th><th>Vs max</th><th>I max</th><th>I_B</th></tr></thead><tbody>
+    <tr><td>NPN seul</td><td>4,4 V</td><td>4,4 mA</td><td>44 µA</td></tr>
+    <tr><td>Darlington NPN</td><td>3,8 V</td><td>3,8 mA</td><td>0,38 µA</td></tr>
+    <tr><td>PNP seul</td><td>−4,4 V</td><td>4,4 mA</td><td>n/a</td></tr>
+    <tr><td>Darlington PNP</td><td>−3,8 V</td><td>3,8 mA</td><td>n/a</td></tr>
+  </tbody></table></div>
+  <p class="note">Valeurs calculées avec V<sub>BE</sub> = 0,6 V et β = 100. Le Darlington divise par 100 le courant demandé au générateur, au prix d'un second seuil de 0,6 V. L'association NPN + PNP garde la sinusoïde entière mais laisse une distorsion de croisement autour de 0 V.</p>
+</article>
+
+<article id="proj-stm32" hidden data-title="Thermomètre STM32" data-sub="SAÉ informatique embarquée (BUT1) · en groupe avec Mohamed Rayane Nait-Oumazirh · mai 2026">
+  <ul class="ac"><li>Concevoir : analyse fonctionnelle et algorigramme</li><li>Vérifier : protocole de test par sous-ensemble</li><li>Implanter : câblage et programme embarqué</li></ul>
+  <p class="note">Projet réalisé en groupe avec Mohamed Rayane Nait-Oumazirh : nous avons fait toutes les étapes ensemble, de la conception aux tests.</p>
+  <h3 class="sec">Le système</h3>
+  <p>Une carte Nucleo-F446RE lit la tension d'un capteur de température TMP36 sur l'entrée analogique A2, la convertit en degrés et l'affiche sur deux afficheurs 7 segments (dizaines et unités). Elle envoie aussi la valeur à l'ordinateur par liaison série à 115200 bauds. Le bouton de la carte bascule entre Celsius et Fahrenheit, et un timer relance une mesure toutes les 800 ms.</p>
+  <h3 class="sec">Concevoir</h3>
+  <p>Avant de câbler et de programmer, nous avons fait un schéma fonctionnel et un algorigramme. Le programme tourne ainsi : le timer et le bouton lèvent chacun une interruption, et la boucle principale fait la mesure (moyenne de 20 lectures du convertisseur), la conversion éventuelle en °F, l'arrondi, l'affichage et l'envoi série.</p>
+  <figure class="fig"><img src="img/stm32_algorigramme.jpg" alt="Algorigramme du programme" loading="lazy" style="max-height:620px;width:auto;max-width:100%"><figcaption>Algorigramme : deux interruptions (timer 800 ms, bouton avec anti-rebond de 300 ms) et une boucle principale.</figcaption></figure>
+  <h3 class="sec">Implanter</h3>
+  <p>Câblage sur breadboard d'après le schéma : TMP36 alimenté en 3,3 V, deux afficheurs à cathode commune, une résistance de limitation par segment, 14 sorties numériques.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/stm32_cablage.jpg" alt="Schéma de câblage des afficheurs et du TMP36" loading="lazy"><figcaption>Schéma de câblage : broches des afficheurs et du capteur.</figcaption></figure>
+    <figure class="fig"><img src="img/stm32_montage.jpg" alt="Montage réalisé sur breadboard avec la carte Nucleo" loading="lazy"><figcaption>Montage réalisé.</figcaption></figure>
+  </div>
+  <h3 class="sec">Vérifier</h3>
+  <p>Nous avons validé chaque sous-ensemble séparément avant l'intégration : d'abord la liaison série (valeurs reçues dans le terminal), puis chaque segment un par un et tous ensemble, puis le capteur, puis le bouton (changement d'unité), puis le timer (mise à jour automatique).</p>
+  <figure class="fig"><img src="img/stm32_terminal.jpg" alt="Terminal série affichant des températures d'environ 25 à 26 degrés" loading="lazy"><figcaption>Terminal série : une mesure toutes les 800 ms.</figcaption></figure>
+  <p class="note">Limite : la température n'a pas été comparée à un thermomètre de référence. Le rapport écrit « cohérent avec la salle » (28 à 29 °C dans le texte), alors que la capture du terminal montre environ 25 à 26 °C. La fonction est validée, la précision de la mesure ne l'est pas. Je n'ai pas calculé d'incertitude.</p>
+</article>
+
+<article id="proj-filtre" hidden data-title="Filtres d'ordre 6 sous Proteus" data-sub="TP1 ESE (BUT2) · en binôme avec Erwan Pasqual · simulation">
+  <ul class="ac"><li>Concevoir : comparer des méthodes de synthèse de filtres</li><li>Vérifier : confronter la simulation à la théorie</li></ul>
+  <h3 class="sec">Objectif</h3>
+  <p>Réaliser un filtre passe-bas d'ordre 6 en mettant en cascade 3 cellules du second ordre, selon trois approches mathématiques : Butterworth, Tchebycheff (1 dB d'ondulation) et Cauer. Simulation et comparaison sous Proteus.</p>
+  <h3 class="sec">Butterworth</h3>
+  <p>J'ai repris la fonction normalisée d'ordre 6 (produit de trois cellules) et je l'ai dénormalisée pour une fréquence de coupure de 1 Hz (P devient p/2π). Les trois cellules ont la même coupure mais des amortissements différents. Avant de simuler, j'ai tracé à la main la réponse globale en additionnant les gains en dB des trois courbes, car 20·log(A·B) = 20·log(A) + 20·log(B).</p>
+<figure class="fig"><img src="img/tp_filtre_butter.jpg" alt="Les réponses des cellules et du filtre global sous Proteus." loading="lazy"><figcaption>Les réponses des cellules et du filtre global sous Proteus.</figcaption></figure><div class="scroll"><table><thead><tr><th>Fréquence (Hz)</th><th>Gain (dB)</th></tr></thead><tbody><tr><td>1</td><td>−3</td></tr><tr><td>2</td><td>−36</td></tr><tr><td>5</td><td>−83,5</td></tr><tr><td>10</td><td>−120</td></tr><tr><td>20</td><td>−156</td></tr></tbody></table></div>  <p>La pente est d'environ −117 dB par décade entre 1 et 10 Hz, et −120 dB entre 2 et 20 Hz, soit 6 × 20 dB : c'est bien un ordre 6. Le gain est de −3 dB à la coupure et il n'y a aucune oscillation avant : ce sont les marques d'un Butterworth.</p>
+  <h3 class="sec">Tchebycheff et Cauer</h3>
+  <p>Même démarche pour le Tchebycheff (1 dB d'ondulation avant la coupure) et le Cauer. Pour le Cauer, les pics de la courbe descendent vers −∞ en théorie : en passant de 100 à 1000 points par décade, la simulation les montre plus bas, ce qui confirme que ce n'est qu'un effet du pas de calcul.</p>
+<div class="two"><figure class="fig"><img src="img/tp_filtre_cauer.jpg" alt="Réponse du Cauer : zéros de transmission et plancher à environ −40 dB." loading="lazy"><figcaption>Réponse du Cauer : zéros de transmission et plancher à environ −40 dB.</figcaption></figure><figure class="fig"><img src="img/tp_filtre_schema.jpg" alt="Les trois cellules en cascade sous Proteus." loading="lazy"><figcaption>Les trois cellules en cascade sous Proteus.</figcaption></figure></div><div class="scroll"><table><thead><tr><th>Filtre</th><th>Oscillation avant fc</th><th>Coupure</th><th>Pics</th></tr></thead><tbody><tr><td>Butterworth</td><td>Non</td><td>Lent</td><td>Non</td></tr><tr><td>Tchebycheff</td><td>Oui</td><td>Rapide</td><td>Non</td></tr><tr><td>Cauer</td><td>Oui</td><td>Très rapide</td><td>Oui</td></tr></tbody></table></div>  <p class="note">Limite : ce TP est entièrement en simulation. Je n'ai pas réalisé ni mesuré ces filtres sur une carte.</p>
+
+</article>
+
+<article id="proj-tp16" hidden data-title="Régime transitoire du 1er ordre (RC et RL)" data-sub="TP BUT2 · en binôme avec Rishane Mohamed">
+  <ul class="ac"><li>Vérifier : comparer mesures et théorie</li></ul>
+  <h3 class="sec">Montage RL (R = 1 kΩ, L = 2,2 mH)</h3>
+<div class="scroll"><table><thead><tr><th>Grandeur</th><th>Théorie</th><th>Mesure</th></tr></thead><tbody><tr><td>Fréquence de coupure</td><td>72,34 kHz</td><td>65,45 kHz (−10 %)</td></tr><tr><td>Constante de temps τ</td><td>2,2 µs</td><td>2,5 µs</td></tr></tbody></table></div>  <p>Le RL est cohérent avec la théorie : la coupure et la constante de temps sont à 10 à 15 % de la valeur attendue, avec la tolérance de la bobine.</p>
+  <h3 class="sec">Montage RC (R = 10 kΩ, C = 10 nF)</h3>
+<div class="scroll"><table><thead><tr><th>Grandeur</th><th>Théorie</th><th>Mesure</th></tr></thead><tbody><tr><td>Fréquence de coupure</td><td>1,59 kHz</td><td>171 Hz</td></tr><tr><td>Constante de temps τ</td><td>100 µs</td><td>440 µs</td></tr></tbody></table></div>  <p class="note">Limite : sur le RC, l'écart est très grand (environ un facteur 10 sur la coupure et 4 sur τ) et je ne l'ai pas résolu. Cela évoque une erreur de composant ou de branchement, que je n'ai pas retrouvée. Dans le compte rendu d'origine, j'écris que les résultats sont « cohérents » alors que le tableau montre un écart significatif : ce commentaire était trop optimiste.</p>
+
+</article>
+
+<article id="proj-tp17" hidden data-title="Régime transitoire du 2e ordre" data-sub="TP « énergie et électronique » (BUT2) · en binôme avec Rishane Mohamed">
+  <ul class="ac"><li>Vérifier : mesurer m et ω<sub>0</sub> avec deux méthodes</li></ul>
+  <h3 class="sec">Montage</h3>
+  <p>Filtre actif passe-bas du second ordre (Sallen-Key), pulsation propre théorique ω<sub>0</sub> = 10 000 rad/s, avec trois facteurs d'amortissement : m = 0,2, 0,7 et 1,2. Échelon de 500 mV, observation à l'oscilloscope.</p>
+  <h3 class="sec">Deux méthodes de mesure</h3>
+  <p>Méthode 1 : premier dépassement D% = 100·exp(−mπ/√(1−m²)) et temps de pic t<sub>pic</sub> = π/(ω<sub>0</sub>√(1−m²)). Méthode 2 : temps de réponse à 5 % reporté sur l'abaque du temps de réponse réduit. Pour m = 1,2, pas de dépassement : j'ai mesuré ω<sub>0</sub> par le déphasage de 90° en régime sinusoïdal.</p>
+<div class="two"><figure class="fig"><img src="img/tp_o2_m02.jpg" alt="m = 0,2 : réponse oscillante, dépassement de 53 %." loading="lazy"><figcaption>m = 0,2 : réponse oscillante, dépassement de 53 %.</figcaption></figure><figure class="fig"><img src="img/tp_o2_m07.jpg" alt="m = 0,7 : dépassement faible." loading="lazy"><figcaption>m = 0,7 : dépassement faible.</figcaption></figure></div><div class="scroll"><table><thead><tr><th>m visé</th><th>m mesuré (méthode 1)</th><th>ω<sub>0</sub> mesuré</th><th>m par l'abaque (méthode 2)</th></tr></thead><tbody><tr><td>0,2</td><td>0,196 (écart 2 %)</td><td>10 012 rad/s (0,12 %)</td><td>0,2</td></tr><tr><td>0,7</td><td>0,63 (écart 10 %)</td><td>13 477 rad/s (écart 40 %)</td><td>0,53 (écart 24 %)</td></tr><tr><td>1,2</td><td>non mesurable</td><td>10 002 rad/s (0,02 %)</td><td>1,2</td></tr></tbody></table></div>  <p class="note">Pour m = 0,2 et m = 1,2, les mesures collent à la théorie à moins de 2 %. Pour m = 0,7, les écarts sont grands (40 % sur ω<sub>0</sub>) et je ne les ai pas expliqués : le dépassement n'est que de quelques pour cent, donc difficile à lire à l'oscilloscope. Il faudrait refaire la mesure avec un zoom et un plus grand nombre de moyennes.</p>
+
+</article>
+
+<article id="proj-numer" hidden data-title="Effets de la numérisation d'un signal" data-sub="TP numérisation (BUT2) · en binôme avec Mosshab Veiga · oscilloscope avec FFT">
+  <ul class="ac"><li>Vérifier : relever un spectre et le comparer à la théorie</li></ul>
+  <h3 class="sec">Échantillonnage</h3>
+  <p>Avec les curseurs de l'oscilloscope, j'ai mesuré T<sub>e</sub> ≈ 145 µs, donc F<sub>e</sub> ≈ 6,9 kHz. Le filtre interpolateur étant coupé, la sortie est en escalier : chaque palier est un échantillon maintenu.</p>
+<figure class="fig"><img src="img/tp_num_escalier.jpg" alt="Sortie en escalier avant le filtre interpolateur." loading="lazy"><figcaption>Sortie en escalier avant le filtre interpolateur.</figcaption></figure><div class="scroll"><table><thead><tr><th>Signal d'entrée</th><th>5 raies de la FFT (kHz)</th><th>Explication</th></tr></thead><tbody><tr><td>1 kHz</td><td>1 ; 5,9 ; 7,9 ; 12,8 ; 14,8</td><td>F<sub>in</sub>, F<sub>e</sub> − F<sub>in</sub>, F<sub>e</sub> + F<sub>in</sub>, 2F<sub>e</sub> − F<sub>in</sub>, 2F<sub>e</sub> + F<sub>in</sub></td></tr><tr><td>2 kHz</td><td>2 ; 4,9 ; 8,9 ; 11,8 ; 15,8</td><td>mêmes combinaisons</td></tr></tbody></table></div>  <p>Le spectre se répète autour des multiples de F<sub>e</sub>, ce que l'on retrouve dans la mesure. Un filtre interpolateur passe-bas (fréquence de coupure vers F<sub>e</sub>/2, soit 3,4 kHz) garde la raie utile et supprime les répétitions.</p>
+  <h3 class="sec">Repliement de spectre</h3>
+  <p>Avec F<sub>in</sub> = 5 kHz, la condition de Shannon (F<sub>e</sub> &gt; 2·F<sub>in</sub>) n'est pas respectée : F<sub>e</sub> = 6,9 kHz &lt; 10 kHz. Même avec le filtre interpolateur, la sortie est une sinusoïde à F<sub>s</sub> = |F<sub>e</sub> − F<sub>in</sub>| ≈ 1,9 kHz, et non à 5 kHz. Le filtre anti-repliement, placé avant l'échantillonnage, supprime ce défaut en coupant la composante à 5 kHz.</p>
+<figure class="fig"><img src="img/tp_num_5k.jpg" alt="Sortie pour 5 kHz, avec et sans filtre interpolateur." loading="lazy"><figcaption>Sortie pour 5 kHz, avec et sans filtre interpolateur.</figcaption></figure>  <p>Le filtre de la chaîne laisse passer de 600 Hz à 3,1 kHz environ : c'est la bande de la téléphonie. À l'écoute, la voix reste compréhensible mais « téléphonique ».</p>
+  <p class="note">Correction : mon rapport indiquait une bande passante de 5,7 kHz, ce qui est un calcul faux (3,1 − 0,6 = 2,5 kHz environ). Je donne ici la valeur corrigée.</p>
+
+</article>
+
+<article id="proj-strejc" hidden data-title="Identification de Strejc et asservissement" data-sub="Automatique linéaire (BUT2) · TP3 · en binôme avec Idriss Elimi">
+  <ul class="ac"><li>Concevoir : modéliser un système et dimensionner un correcteur</li><li>Vérifier : comparer simulation et pratique</li></ul>
+  <h3 class="sec">Identification</h3>
+  <p>J'ai appliqué un signal carré basse fréquence de 1 V au système inconnu, relevé la réponse indicielle, puis tracé la tangente au point d'inflexion pour lire T<sub>u</sub> = 26 ms et T<sub>a</sub> = 104 ms.</p>
+  <ul><li>T<sub>u</sub> / T<sub>a</sub> = 0,25, ce qui donne l'ordre n = 3 avec le tableau de Strejc.</li><li>Constante de temps : 28,1 ms par T<sub>a</sub>/T et 32,5 ms par T<sub>u</sub>/T, donc T ≈ 30,3 ms.</li><li>Gain statique Δ = 1 (1 V en sortie pour 1 V en entrée).</li><li>Écart entre le modèle saisi dans Simulink et le relevé pratique : environ 2,5 %.</li></ul>
+<figure class="fig"><img src="img/tp_strejc_modele.jpg" alt="Réponse indicielle du modèle de Strejc sous Simulink." loading="lazy"><figcaption>Réponse indicielle du modèle de Strejc sous Simulink.</figcaption></figure>  <h3 class="sec">Stabilité et correcteurs</h3>
+  <p>Le diagramme de Bode donne une marge de gain de 17,6 dB : le gain critique est K<sub>c</sub> ≈ 7,58. Pour une marge de phase de 45°, j'ai trouvé K = 3 (9,51 dB), réalisé avec des résistances de 20 kΩ, 10 kΩ, 2 kΩ, 1 kΩ. Pour supprimer l'erreur statique, j'ai ajouté un correcteur intégrateur (K<sub>i</sub> = 7,41, R = 135 kΩ et C = 1 µF).</p>
+<figure class="fig"><img src="img/tp_strejc_c1.jpg" alt="Réponse indicielle en boucle fermée avec le correcteur proportionnel K = 3." loading="lazy"><figcaption>Réponse indicielle en boucle fermée avec le correcteur proportionnel K = 3.</figcaption></figure><div class="scroll"><table><thead><tr><th>Correcteur</th><th>Erreur statique (simulation / pratique)</th><th>Temps de réponse 5 %</th><th>Dépassement</th></tr></thead><tbody><tr><td>C1 : K = 3</td><td>40 % / 10 %</td><td>235 ms / 264 ms</td><td>23,5 % / 3,5 %</td></tr><tr><td>C2 : K<sub>i</sub> = 7,41</td><td>0 % / 18 %</td><td>514 ms / 750 ms</td><td>13,5 % / 9 %</td></tr></tbody></table></div>  <p class="note">Le correcteur proportionnel rend le système plus rapide mais garde une erreur statique. L'intégrateur la supprime mais ralentit. Limite : en pratique, j'ai mesuré 18 % d'erreur statique avec l'intégrateur alors qu'elle devrait être nulle. Mon hypothèse est que la sortie n'était pas encore stabilisée, je ne l'ai pas vérifié.</p>
+
+</article>
+
+<article id="proj-pi" hidden data-title="Correction P et PI d'un système bouclé" data-sub="Automatique (BUT2) · en binôme avec Idriss Elimi · MATLAB / Simulink et maquette">
+  <ul class="ac"><li>Concevoir : régler un correcteur</li><li>Vérifier : comparer simulation et mesures</li></ul>
+  <h3 class="sec">Identification du système</h3>
+  <p>Gain statique : j'ai appliqué une tension continue de −5 V à +5 V et relevé la sortie. La régression donne V<sub>s</sub> = 1,918·V<sub>e</sub> + 0,09, soit G ≈ 2 (la sortie sature vers ±9 V à cause de l'alimentation des amplificateurs). Constante de temps mesurée avec un signal carré : τ ≈ 9,33 ms, réponse exponentielle sans dépassement, donc premier ordre.</p>
+<figure class="fig"><img src="img/tp_pi_regression.jpg" alt="Relevé V<sub>s</sub> en fonction de V<sub>e</sub> et droite de régression." loading="lazy"><figcaption>Relevé V<sub>s</sub> en fonction de V<sub>e</sub> et droite de régression.</figcaption></figure>  <h3 class="sec">Correcteur proportionnel (K = 1)</h3>
+  <p>En boucle fermée le système reste du premier ordre : gain K·G/(1+K·G) = 0,667, constante de temps τ/(1+K·G) = 3,11 ms, erreur statique 1/(1+K·G) = 33 %.</p>
+  <h3 class="sec">Correcteur intégrateur</h3>
+  <p>L'intégrateur rend la boucle du second ordre et annule l'erreur statique. J'ai choisi K<sub>i</sub> pour un amortissement critique (ξ = 1) : K<sub>i</sub> = 1/(4·G·τ) = 13,39, soit ω<sub>0</sub> = 53,6 rad/s (8,5 Hz) et un temps de réponse à 5 % théorique d'environ 88 ms.</p>
+<figure class="fig"><img src="img/tp_pi_integ.jpg" alt="Réponse indicielle avec le correcteur intégrateur : tangente horizontale au départ, pas de dépassement." loading="lazy"><figcaption>Réponse indicielle avec le correcteur intégrateur : tangente horizontale au départ, pas de dépassement.</figcaption></figure><div class="scroll"><table><thead><tr><th></th><th>P (simulation)</th><th>P (pratique)</th><th>PI (simulation)</th><th>PI (pratique)</th></tr></thead><tbody><tr><td>Temps de réponse 5 %</td><td>9,32 ms</td><td>10,6 ms</td><td>84,6 ms</td><td>119 ms</td></tr><tr><td>Fréquence propre</td><td>45,64 Hz</td><td>45,01 Hz</td><td>8,7 Hz</td><td>8,4 Hz</td></tr><tr><td>Erreur statique</td><td>33,3 %</td><td>33,7 %</td><td>0 %</td><td>0 %</td></tr></tbody></table></div>  <p class="note">La pratique colle à la simulation, sauf le temps de réponse du PI (119 ms contre 84,6 ms). L'explication la plus probable : le gain réel est de 1,92 au lieu de 2 et les composants du correcteur sont imprécis, ce qui allonge la fin de la montée. Je ne l'ai pas testée par une mesure séparée.</p>
+
+</article>
+
+<article id="proj-serrure" hidden data-title="Serrure électronique en VHDL" data-sub="TP1 VHDL (BUT2) · seul · Quartus II, FPGA Cyclone II">
+  <ul class="ac"><li>Implanter : décrire une fonction logique pour un FPGA</li><li>Vérifier : simulation fonctionnelle puis timing</li></ul>
+  <h3 class="sec">Objectif</h3>
+  <p>Prendre en main le VHDL en construisant une serrure électronique en trois blocs : décodage d'un clavier 4×4, affichage de la touche sur un afficheur 7 segments, comparaison avec un code programmé.</p>
+  <h3 class="sec">Décodage du clavier</h3>
+  <p>Le clavier à 16 touches est scruté colonne par colonne : une touche enfoncée met sa ligne et sa colonne à l'état haut. Le décodeur est une fonction combinatoire à 8 entrées (4 colonnes, 4 lignes) et une sortie de 4 bits (0 à F), écrite avec des affectations concurrentes when-else. J'ai complété la table de vérité (8 lignes manquantes pour les colonnes 3 et 4) à partir de la disposition physique du clavier, corrigé les erreurs de compilation, puis écrit des stimuli qui parcourent toute la table.</p>
+<div class="two"><figure class="fig"><img src="img/tp_ser_fonc.jpg" alt="Simulation fonctionnelle : la sortie « touche » suit les entrées." loading="lazy"><figcaption>Simulation fonctionnelle : la sortie « touche » suit les entrées.</figcaption></figure><figure class="fig"><img src="img/tp_ser_timing.jpg" alt="Simulation timing : mêmes entrées avec les délais de propagation." loading="lazy"><figcaption>Simulation timing : mêmes entrées avec les délais de propagation.</figcaption></figure></div>  <h3 class="sec">Affichage</h3>
+  <p>Le bloc « segments » transforme le code 4 bits en sept sorties a à g, affectées aux broches du FPGA (a sur PIN_J2, b sur PIN_J1, c sur PIN_H2, etc.). Je l'ai simulé en balayant les 16 touches.</p>
+  <p class="note">Limite : par manque de temps, je n'ai pas relié les deux blocs dans le schéma global, ni réalisé le comparateur avec le code, ni testé le circuit complet sur la carte. Chaque bloc a été validé seulement en simulation.</p>
+
+</article>
+
+<article id="proj-i2c" hidden data-title="Bus I2C : scanner et capteur MCP9808" data-sub="TP programmation de bus de terrain (BUT2) · seul · Arduino Uno · 24 octobre 2026">
+  <ul class="ac"><li>Implanter : programmer un bus de terrain</li><li>Vérifier : contrôler à l'oscilloscope</li></ul>
+  <h3 class="sec">Montage</h3>
+  <p>Une carte Arduino Uno (maître I2C) lit un capteur de température MCP9808, avec un oscilloscope sur SDA et SCL.</p>
+<figure class="fig"><img src="img/tp_i2c_synop.jpg" alt="Synoptique : PC, Arduino Uno, MCP9808." loading="lazy" style="max-height:240px;width:auto;max-width:100%"><figcaption>Synoptique : PC, Arduino Uno, MCP9808.</figcaption></figure>  <h3 class="sec">Exercice 1 : scanner de bus</h3>
+  <p>Le programme teste les 127 adresses et affiche celles qui répondent. J'ai câblé les broches d'adresse A2 A1 A0 de trois façons : le scanner trouve 0x18, 0x19 et 0x1B, soit exactement 0x18 + (A2A1A0) selon la datasheet.</p>
+<figure class="fig"><img src="img/tp_i2c_trame.jpg" alt="Trame du scanner décodée à l'oscilloscope : adresse 0x0C, écriture, NACK." loading="lazy"><figcaption>Trame du scanner décodée à l'oscilloscope : adresse 0x0C, écriture, NACK.</figcaption></figure>  <p>J'ai décodé la trame bit à bit : l'octet envoyé est (0x0C &lt;&lt; 1) | 0 = 0x18, et le 9<sup>e</sup> coup d'horloge reste à 1 (NACK) car personne ne répond à cette adresse. La période de SCL mesurée est de 10 µs, soit 100 kHz, le mode Standard.</p>
+  <h3 class="sec">Exercice 2 : mesure de température</h3>
+  <p>J'ai calculé à la main les registres de seuils (pas de 0,25 °C, complément à deux) : UPPER +50 °C = 0x0320, LOWER −10 °C = 0x1F60, CRIT +60 °C = 0x03C0, CONFIG en mesure continue = 0x0000. Le programme configure le capteur, lit le registre de température, la convertit en °C et en °F, et l'envoie chaque seconde à 115200 bauds.</p>
+<figure class="fig"><img src="img/tp_i2c_serie.jpg" alt="Moniteur série : °C et °F, une ligne par seconde." loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Moniteur série : °C et °F, une ligne par seconde.</figcaption></figure>  <p>Valeurs relevées : 24,62 °C et 24,69 °C (76,32 et 76,44 °F), conversion exacte. L'écart de 0,0625 °C est un pas de résolution du capteur.</p>
+  <p class="note">Limites : seules 3 des 8 adresses ont été testées. Le calcul de moyenne et d'écart-type sur 10 minutes (600 valeurs) sature la mémoire de l'Arduino Uno. La formule de décodage des températures négatives donne la valeur absolue : j'ai une correction, non testée. Je n'ai pas conservé de capture d'oscilloscope propre à l'exercice 2.</p>
+
+</article>
+
+<article id="proj-reseau" hidden data-title="Réseau et cybersécurité" data-sub="TP BUT2 ESE FI · en binôme avec Idriss Elimi · 26 novembre 2026">
+  <ul class="ac"><li>Vérifier : auditer une installation et relever ses failles</li></ul>
+  <h3 class="sec">Ce que nous avons fait</h3>
+  <ul><li><strong>Adresse du poste :</strong> IP fixe 192.168.1.252 relevée avec ipconfig /all.</li><li><strong>Ping et Wireshark :</strong> capture des paquets ICMP, requête (echo request) et réponse (echo reply).</li><li><strong>DHCP :</strong> passage en adressage automatique et capture de l'échange complet Discover, Offer, Request, Ack. Serveur DHCP : le routeur Cisco (192.168.1.254), adresse reçue 192.168.1.114, bail d'un jour.</li><li><strong>Cartographie :</strong> balayage par ping, arp -a et Advanced IP Scanner, avec le fabricant déduit des premiers octets de l'adresse MAC : routeur Cisco, serveur Dell, postes PC, automates WAGO, robots Raspberry Pi.</li><li><strong>Automate WAGO :</strong> accès administrateur à son interface web avec les identifiants d'usine, jamais modifiés. La page de supervision permet de piloter l'éclairage de la salle depuis n'importe quel poste.</li><li><strong>Requête HTTP GET :</strong> capturée en clair sur un automate consulté en HTTP.</li></ul>
+<figure class="fig"><img src="img/tp_net_plan.jpg" alt="Plan du réseau reconstitué (192.168.1.0/24)." loading="lazy" style="max-height:520px;width:auto;max-width:100%"><figcaption>Plan du réseau reconstitué (192.168.1.0/24).</figcaption></figure>  <h3 class="sec">Failles relevées et solutions proposées</h3>
+  <ul><li>Mots de passe d'usine conservés : les changer, en choisir de forts et uniques.</li><li>Communications en HTTP non chiffrées : forcer le HTTPS.</li><li>Même compte « superviseur » sur tous les postes : un compte par utilisateur, avec des droits limités.</li><li>Réseau à plat (PC, automates, robots ensemble) : segmenter en VLAN avec un pare-feu entre les zones.</li><li>Page de supervision sans mot de passe : ajouter une authentification.</li><li>Sécurité physique (armoires fermées, prises inutilisées désactivées) et mises à jour faites avec méthode : sauvegarde, test sur une machine d'essai, fenêtre de maintenance, équipements les moins critiques en premier.</li></ul>
+  <p class="note">Il s'agit d'un audit en séance, sur le réseau de la salle de TP. Je n'ai rien modifié sur les équipements.</p>
+
+</article>
+
+<article id="proj-turnover" hidden data-title="Réseau « Turnover » : retrouver le plan" data-sub="TP BUT2 ESE FI · en binôme avec Idriss Elimi · 4 décembre 2026">
+  <ul class="ac"><li>Maintenir : diagnostiquer sans documentation</li></ul>
+  <h3 class="sec">Situation</h3>
+  <p>Un technicien est parti sans laisser de plan ni de mots de passe. Il fallait reconstituer le réseau 192.168.1.0/24 : quel équipement est branché sur quel port de switch, et quelle adresse MAC correspond à quel équipement.</p>
+  <h3 class="sec">Méthode</h3>
+  <ul><li><strong>Découverte :</strong> le poste se configure en 169.254.x.x (APIPA), donc pas de DHCP. Le DNS laissé par l'ancien technicien (192.168.1.254) révèle la plage réelle. J'ai fixé une IP à la main (192.168.1.50) et vérifié par un ping vers le routeur.</li><li><strong>Scan :</strong> Advanced IP Scanner donne pour chaque équipement l'IP, le nom et l'adresse MAC.</li><li><strong>Switch251 (mot de passe d'usine) :</strong> lecture de la table d'adresses MAC sur son interface web. Deux PC sont branchés directement, tout le reste passe par le port 24, qui est le trunk vers le Switch250.</li><li><strong>Switch250 (mot de passe inconnu) :</strong> relevé physique, câble par câble, jusqu'au bandeau de brassage, avec des débranchements pour identifier les ports douteux.</li></ul>
+<div class="two"><figure class="fig"><img src="img/tp_turn_baie.jpg" alt="La baie : routeur, deux switchs et bandeau de brassage." loading="lazy"><figcaption>La baie : routeur, deux switchs et bandeau de brassage.</figcaption></figure><figure class="fig"><img src="img/tp_turn_plan.jpg" alt="Plan physique reconstitué." loading="lazy"><figcaption>Plan physique reconstitué.</figcaption></figure></div>  <p class="note">Résultat : réseau entièrement reconstitué par deux méthodes complémentaires (table MAC pour un switch, suivi physique pour l'autre). Sans plan ni mot de passe, le suivi des câbles est long : c'est l'intérêt de documenter un réseau.</p>
+
+</article>
+
+<article id="proj-feux" hidden data-title="Feux de carrefour (automate)" data-sub="TP automatisme (BUT1 S1) · en binôme avec Owen Dodien · automate WAGO, CODESYS">
+  <ul class="ac"><li>Implanter : programmer et mettre en service un automate</li><li>Maintenir : diagnostiquer un dysfonctionnement et le corriger</li></ul>
+  <h3 class="sec">Le système</h3>
+  <p>Un carrefour de deux rues (A et B) avec un feu tricolore et un feu piéton par rue, piloté par un automate WAGO programmé sous CODESYS. Le cycle suit six états : A vert 10 s, A orange 1 s, sécurité tout rouge 2 s, puis B vert 10 s, B orange 1 s, sécurité 2 s. Un seul état est actif à la fois. Le temps de sécurité évite que les deux rues soient vertes ensemble.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/feux_maquette.jpg" alt="Maquette du carrefour à feux" loading="lazy" style="max-height:340px;width:auto;max-width:100%"><figcaption>La maquette du carrefour.</figcaption></figure>
+    <figure class="fig"><img src="img/feux_sorties.jpg" alt="Table d'affectation des sorties dans CODESYS" loading="lazy"><figcaption>Affectation des sorties dans CODESYS.</figcaption></figure>
+  </div>
+  <h3 class="sec">Implanter</h3>
+  <ul>
+    <li>Configuration du matériel : automate WAGO avec des modules d'entrées et de sorties (série 750-530) alimenté en 24 V par un bloc Siemens LOGO! Power, relié à l'ordinateur en Ethernet.</li>
+    <li>Table des entrées et sorties : chaque bouton ou feu reçoit une adresse (par exemple le bouton d'appel de la rue B sur %I0.1, le feu rouge de la rue A sur %Q0.2) et une variable.</li>
+    <li>Programme en langage Ladder : un programme principal appelle la gestion des feux (six états, temporisateurs TON, bobines SET et RESET) et la gestion des appels piétons.</li>
+    <li>Visualisation : carrefour animé avec les feux, les boutons d'appel et un compteur par état.</li>
+    <li>Simulation puis transfert sur l'automate.</li>
+  </ul>
+  <figure class="fig"><img src="img/feux_ladder.jpg" alt="Programme Ladder de gestion des feux" loading="lazy"><figcaption>Gestion des feux en Ladder : un temporisateur par état.</figcaption></figure>
+  <h3 class="sec">Maintenir : un défaut trouvé et corrigé</h3>
+  <p><strong>Symptôme.</strong> Dans la première version, un appui sur le bouton piéton de la rue B faisait passer le vert de la rue A directement au rouge, sans orange. Dans certains cas, le vert et le rouge s'allumaient en même temps.</p>
+  <p><strong>Cause.</strong> La sortie du feu orange dépendait directement de la variable du vert. Dès que l'appel piéton remettait le vert à zéro, l'orange n'avait plus le temps de s'allumer, et les sorties pouvaient se contredire.</p>
+  <p><strong>Correction.</strong> J'ai séparé la commande des feux par états : chaque état correspond à une seule configuration, et les sorties ne dépendent plus que de l'état actif. L'enchaînement vert, orange, rouge est alors respecté même avec un appel piéton, et deux couleurs incompatibles ne peuvent plus s'allumer ensemble.</p>
+  <figure class="fig"><img src="img/feux_visu.jpg" alt="Visualisation du carrefour dans CODESYS" loading="lazy"><figcaption>Visualisation : feux de chaque rue, boutons d'appel et compteur de chaque état.</figcaption></figure>
+  <p class="note">Limites : la gestion des capteurs de véhicules et un mode travaux n'étaient pas réalisés. Je n'ai pas de relevé chronométré de la durée réelle des états sur la maquette.</p>
+</article>
+
+<article id="proj-station" hidden data-title="Station de mesure multi-capteurs" data-sub="SAÉ station de mesure (BUT1 S2) · en binôme avec Rishane Mohamed · poster scientifique">
+  <ul class="ac"><li>Concevoir : de l'élément sensible jusqu'à l'affichage</li><li>Implanter : cartes, carte STM32, liaison série</li></ul>
+  <h3 class="sec">Le projet</h3>
+  <p>Une station de mesure embarquée à bas coût autour d'une carte STM32 Nucleo L432KC. Deux capteurs conçus et réalisés par nous, un de température et un de luminosité, sont conditionnés par un amplificateur opérationnel MCP6022. Le convertisseur analogique-numérique de 12 bits du microcontrôleur numérise le signal, puis les mesures sont envoyées au format JSON par la liaison série USB (115 200 bauds) vers une interface sur PC qui les affiche en temps réel.</p>
+  <p>Les cartes capteurs sont détaillées dans les pages « Capteur de température » et « Capteur de luminosité ». Notre poster présente l'ensemble :</p>
+  <figure class="fig"><img src="img/poster_station.jpg" alt="Poster scientifique de la station de mesure multi-capteurs" loading="lazy" style="max-height:900px;width:auto;max-width:100%"><figcaption>Poster de la SAÉ : architecture, chaînes de traitement, résultats, bilan et perspectives.</figcaption></figure>
+  <p class="note">Les relevés du poster sont des valeurs de présentation. Les mesures détaillées et leurs limites (calibration de la carte de température faite en simulation, pas de calcul d'incertitude) sont dans les pages des deux capteurs.</p>
+</article>
+
+<article id="proj-ascenseur" hidden data-title="Ascenseur : automate WAGO et CODESYS" data-sub="TP automatisme (BUT1 S2) · en binôme avec Ilan Manche · 13 mai 2026">
+  <ul class="ac"><li>Implanter : programmer un automate en Grafcet (SFC)</li><li>Vérifier : simuler puis tester sur la maquette</li></ul>
+  <h3 class="sec">Le système</h3>
+  <p>Une maquette d'ascenseur didactique à quatre niveaux (rez-de-chaussée et étages 1 à 3) : un moteur à courant continu qui déplace la cabine, des portes palières à chaque étage et des capteurs de position (S0 à S3). Elle est pilotée par un automate WAGO programmé sous CODESYS, relié à l'ordinateur en Ethernet. Les entrées et sorties passent par des cartes WAGO sur un bus K-Bus : 750-430 et 750-431 pour les entrées, 750-530 pour les sorties.</p>
+  <p>Nous avons travaillé à deux sur les Grafcets. J'ai rédigé le compte rendu.</p>
+  <figure class="fig"><img src="img/asc_automate.jpg" alt="Automate WAGO, cartes d'entrées et de sorties et câblage de la maquette." loading="lazy" style="max-height:420px;width:auto;max-width:100%"><figcaption>L'automate WAGO, ses cartes d'entrées et de sorties et le câblage vers la maquette.</figcaption></figure>
+  <h3 class="sec">Ce que nous avons fait</h3>
+  <ul>
+    <li><strong>Configuration :</strong> chaque capteur et chaque actionneur associé à une variable et à une adresse sous CODESYS (par exemple PRDC, présence cabine au rez-de-chaussée, sur %IX1.0, et CABM, montée de la cabine, sur %QX1.0), puis une liste de variables globales (GVL) avec un commentaire par variable.</li>
+    <li><strong>Visualisation :</strong> une interface qui reproduit les quatre niveaux, avec des objets liés aux variables (voyants qui changent de couleur, cabine qui se déplace, boutons d'appel). Elle a servi à tester en simulation avant la maquette.</li>
+    <li><strong>Initialisation :</strong> un Grafcet dessiné sur grafcet.io puis refait en SFC sous CODESYS. Il ferme les quatre portes en parallèle, puis ramène la cabine au rez-de-chaussée.</li>
+    <li><strong>Initialisation en cinq Grafcets indépendants :</strong> un par porte plus un Grafcet « all_init_fait » qui vérifie que tout est fini, avec des variables globales pour qu'ils communiquent. Plus lisible et plus simple à tester.</li>
+    <li><strong>Programme principal (version 2) :</strong> quand la cabine est prête, elle part (CABM), puis un Grafcet séparé, Cycle_porte_1, ouvre la porte, la laisse ouverte 2 secondes et la referme. Le programme principal ne repart que si la porte est fermée et que le cycle de porte est fini (variables GVL.Dcp1 et GVL.fcp1). La cabine revient ensuite au rez-de-chaussée (CABD).</li>
+  </ul>
+  <figure class="fig"><img src="img/asc_grafcet_init.jpg" alt="Grafcets d'initialisation indépendants : portes P2 et P3, puis Grafcet final." loading="lazy" style="max-height:540px;width:auto;max-width:100%"><figcaption>Grafcets d'initialisation indépendants (portes P2 et P3, Grafcet final qui valide la fin de l'initialisation).</figcaption></figure>
+  <figure class="fig"><img src="img/asc_grafcet_prin.jpg" alt="Grafcet du programme principal, partie commande : CABM, GVL.Dcp1, CABD." loading="lazy" style="max-height:560px;width:auto;max-width:100%"><figcaption>Programme principal, version 2, partie commande : cabine, cycle de porte, retour au rez-de-chaussée.</figcaption></figure>
+  <h3 class="sec">Vérifier</h3>
+  <p>Nous avons d'abord simulé sous CODESYS : appels de palier et états des capteurs forcés à la main, observation des étapes et des transitions, essai des temporisations. La simulation a permis de corriger plusieurs erreurs avant le transfert. Le programme a ensuite été transféré à l'automate par Ethernet (adresse IP renseignée dans CODESYS), mis en mode RUN, puis suivi en direct sur une tablette de supervision reliée à l'automate, pour comparer ce qu'elle affiche avec le comportement réel de la maquette.</p>
+  <p class="note">Limites : le cycle que nous avons programmé relie le rez-de-chaussée et le 1er étage, pas les quatre niveaux. Les voyants d'appel et de présence cabine n'ont pas été intégrés. Le compte rendu ne donne ni mesure de temps ni liste détaillée des erreurs corrigées, et n'a pas de photo de la maquette en fonctionnement. Quelques passages du compte rendu sont à corriger (marque de l'automate, description de la version 1).</p>
+
+</article>
+
+<article id="proj-embarque" hidden data-title="Systèmes embarqués" data-sub="TP VHDL · Quartus II · Cyclone II · STM32 · concours ECE">
+  <ul class="ac"><li>Implanter : appliquer une procédure pour implanter des composants logiciels</li></ul>
+  <h3 class="sec">Serrure électronique et fréquencemètre sur FPGA</h3>
+  <p>Serrure : décodeur de clavier 4×4 et afficheur 7 segments, simulés (voir le TP « Serrure électronique », où le détail et les limites sont donnés). Fréquencemètre : compteur BCD de 0 à 9999, mémorisation par latch et transcodage 7 segments, simulés.</p>
+  <h3 class="sec">Firmware et robot</h3>
+  <p>Firmware C/C++ sur Nucleo-L432KC : ADC, timers, interruptions, télémesure vers une interface JS. Robot mobile piloté en IP/WiFi sous PlatformIO, projet d'équipe de 3, classé 4e sur 10, avec bouclier avant conçu en 3D.</p>
+  <div class="ph">Photos à ajouter : robot ECE, capture VHDL</div>
+</article>
+
+<article id="proj-multimetre" hidden data-title="Carte multimètre" data-sub="CAO, fabrication, soudure, tests · en lien avec un flyer de présentation">
+  <ul class="ac"><li>Concevoir : choisir les fonctions et les valeurs de composants</li><li>Implanter : routage, fabrication, soudure, tests</li></ul>
+  <h3 class="sec">La carte</h3>
+  <p>Carte multimètre qui regroupe plusieurs fonctions de mesure, reliée à une carte microcontrôleur et à une platine d'essai : voltmètre, ohmmètre, capacimètre, traceur de caractéristiques XY et fréquencemètre. Nous avons présenté la carte sous forme de flyer, avec le schéma fonctionnel et le routage.</p>
+  <h3 class="sec">Concevoir</h3>
+  <ul>
+    <li><strong>Ohmmètre et traceur :</strong> un pont diviseur (R4 et R3) mesure les résistances. Il donne aussi la courbe I = f(V) d'un composant.</li>
+    <li><strong>Voltmètre :</strong> un pont de résistances RA (270 kΩ), RB (580 kΩ) et RIN (470 kΩ) abaisse la tension d'entrée, de −6 V à +6 V, vers la plage 0 à 3,3 V du microcontrôleur.</li>
+    <li><strong>Liaisons :</strong> le connecteur J1 va vers la carte microcontrôleur (Vout1, Vin1, D1, D2 et l'alimentation Vcc). Le connecteur J2 va vers la platine d'essai (DUTin, UTest, DigitOut).</li>
+  </ul>
+  <figure class="fig"><img src="img/mm_schema.jpg" alt="Schéma de la carte multimètre sous Proteus, découpé par fonction" loading="lazy"><figcaption>Schéma découpé par fonction (ohmmètre, voltmètre, liaisons, multiplexeur, voyant).</figcaption></figure>
+  <h3 class="sec">Implanter</h3>
+  <ul>
+    <li>Empreintes : résistances en C-90-40 (faciles à souder), multiplexeur CD4053 en STDDIL, autres composants en T30.</li>
+    <li>Routage : CD4053 au centre pour raccourcir les pistes critiques, résistances du pont alignées, connecteurs J1 et J2 en bord de carte.</li>
+  </ul>
+  <div class="two">
+    <figure class="fig"><img src="img/mm_typon.jpg" alt="Routage de la carte multimètre" loading="lazy"><figcaption>Typon de la carte.</figcaption></figure>
+    <figure class="fig"><img src="img/mm_3d.jpg" alt="Vue 3D de la carte" loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Rendu de la carte.</figcaption></figure>
+  </div>
+  <div class="ph">Photo à ajouter : la carte soudée et un test à l'oscilloscope</div>
+  <p class="note">Limite : je n'ai pas de relevé de mesure à présenter pour cette carte (précision du voltmètre, linéarité de l'ohmmètre). Le flyer décrit les fonctions et le routage, pas les performances.</p>
+</article>
+
+</div>
+
+<script>
+
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var F=[1e3,1e4,5e4,1e5,2e5,5e5,7e5,9.2e5,1e6,1.5e6,2e6,3e6];
+  var G=[-0.1,-0.1,-0.1,0,0.08,1.21,1.36,0.08,-0.63,-6.5,-11,-18];
+  var P=[-0.8,-0.6,-3.5,-6.1,-12.2,-49,-60,-90,-98.5,-133,-150,-169];
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function chart(id,ys,ymin,ymax,yticks,title,unit,mark){
+    var box=document.getElementById(id);if(!box)return;
+    var W=480,H=290,L=54,R=14,T=34,B=44;
+    var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":title,width:"100%"});
+    var txt=function(x,y,t,anchor,size,fill){var e=el("text",{x:x,y:y,"text-anchor":anchor||"start","font-size":size||11,"font-family":"IBM Plex Mono, monospace",fill:fill||"var(--muted)"},s);e.textContent=t;return e};
+    var px=function(f){return L+(Math.log10(f)-3)/(6.5-3)*(W-L-R)};
+    var py=function(v){return T+(ymax-v)/(ymax-ymin)*(H-T-B)};
+    txt(L,18,title,"start",13,"var(--ink)");
+    yticks.forEach(function(v){el("line",{x1:L,x2:W-R,y1:py(v),y2:py(v),stroke:"var(--line)","stroke-width":1},s);txt(L-8,py(v)+4,String(v),"end")});
+    [[1e3,"1 kHz"],[1e4,"10 kHz"],[1e5,"100 kHz"],[1e6,"1 MHz"]].forEach(function(t){el("line",{x1:px(t[0]),x2:px(t[0]),y1:T,y2:H-B,stroke:"var(--line)","stroke-width":1},s);txt(px(t[0]),H-B+18,t[1],"middle")});
+    txt(L-8,T-4,unit,"end");
+    if(mark){el("line",{x1:px(mark.f),x2:px(mark.f),y1:T,y2:H-B,stroke:"var(--signal)","stroke-width":1.2,"stroke-dasharray":"4 4"},s);txt(px(mark.f)-6,T+12,mark.t,"end",11,"var(--signal)")}
+    var d="";F.forEach(function(f,i){d+=(i?"L":"M")+px(f).toFixed(1)+" "+py(ys[i]).toFixed(1)});
+    el("path",{d:d,fill:"none",stroke:"var(--accent)","stroke-width":2.2,"stroke-linejoin":"round"},s);
+    F.forEach(function(f,i){el("circle",{cx:px(f),cy:py(ys[i]),r:3,fill:"var(--accent)"},s)});
+    box.appendChild(s);
+  }
+  chart("bodeG",G,-20,4,[-20,-15,-10,-5,0],"Gain","dB",{f:1.2e6,t:"−3 dB vers 1,2 MHz"});
+  chart("bodeP",P,-180,0,[-180,-135,-90,-45,0],"Phase","degrés",{f:9.3e5,t:"f0 ≈ 0,93 MHz"});
+  (function(){
+    var box=document.getElementById("luxChart");if(!box)return;
+    var V=[0.034,0.057,0.085,0.155,0.2,0.28,0.383,0.735,1.05,1.25,1.4,1.65,1.9,2.21,2.65];
+    var L=[25,50,100,200,250,400,500,1000,1358,1500,1800,2000,2200,2500,3000];
+    var W=720,H=360,Lm=60,R=16,T=34,B=48,xmax=3,ymax=3500;
+    var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Luminosité en lux selon la tension Vmes, avec la droite de régression",width:"100%"});
+    var px=function(v){return Lm+v/xmax*(W-Lm-R)},py=function(v){return T+(ymax-v)/ymax*(H-T-B)};
+    var t=function(x,y,txt,a,sz,f){var e=el("text",{x:x,y:y,"text-anchor":a||"start","font-size":sz||11,"font-family":"IBM Plex Mono, monospace",fill:f||"var(--muted)"},s);e.textContent=txt};
+    t(Lm,18,"Luminosité selon la tension Vmes","start",13,"var(--ink)");
+    [0,500,1000,1500,2000,2500,3000,3500].forEach(function(v){el("line",{x1:Lm,x2:W-R,y1:py(v),y2:py(v),stroke:"var(--line)","stroke-width":1},s);t(Lm-8,py(v)+4,String(v),"end")});
+    [0,0.5,1,1.5,2,2.5,3].forEach(function(v){el("line",{x1:px(v),x2:px(v),y1:T,y2:H-B,stroke:"var(--line)","stroke-width":1},s);t(px(v),H-B+18,String(v),"middle")});
+    t(W-R,H-8,"Vmes (V)","end");t(Lm-8,T-6,"lux","end");
+    el("line",{x1:px(0),y1:py(53.1),x2:px(2.9),y2:py(1145.8*2.9+53.1),stroke:"var(--signal)","stroke-width":1.6,"stroke-dasharray":"5 4"},s);
+    t(px(2.9)-6,py(1145.8*2.9+53.1)-10,"y = 1145,8x + 53,1","end",12,"var(--signal)");
+    V.forEach(function(v,i){el("circle",{cx:px(v),cy:py(L[i]),r:3.6,fill:"var(--accent)"},s)});
+    box.appendChild(s);
+  })();
+})();
+</script>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  /* vignette : mini courbe de Bode (mes mesures de gain) */
+  var cv=document.getElementById("covBode");
+  if(cv){
+    var F=[1e3,1e4,5e4,1e5,2e5,5e5,7e5,9.2e5,1e6,1.5e6,2e6,3e6],G=[-0.1,-0.1,-0.1,0,0.08,1.21,1.36,0.08,-0.63,-6.5,-11,-18];
+    var x=function(f){return 30+(Math.log10(f)-3)/3.5*340},y=function(g){return 50+(4-g)/24*200};
+    for(var i=0;i<=4;i++){el("line",{x1:30,x2:370,y1:50+i*50,y2:50+i*50,stroke:"var(--line)"},cv)}
+    el("line",{x1:30,x2:370,y1:y(0),y2:y(0),stroke:"var(--signal)","stroke-dasharray":"4 5","stroke-width":1.2},cv);
+    var d="";F.forEach(function(f,i){d+=(i?"L":"M")+x(f).toFixed(1)+" "+y(G[i]).toFixed(1)});
+    el("path",{d:d,fill:"none",stroke:"var(--accent)","stroke-width":3.4,"stroke-linejoin":"round"},cv);
+    var t=el("text",{x:30,y:32,"font-family":"IBM Plex Mono, monospace","font-size":15,fill:"var(--muted)"},cv);t.textContent="Gain, 1 kHz à 3 MHz";
+  }
+  /* filtre des projets */
+  var chips=document.querySelectorAll(".chip"),tiles=document.querySelectorAll(".tile");
+  chips.forEach(function(c){c.addEventListener("click",function(){
+    chips.forEach(function(o){o.setAttribute("aria-pressed",o===c?"true":"false")});
+    var f=c.getAttribute("data-filter");
+    tiles.forEach(function(t){t.hidden=!(f==="all"||(" "+t.getAttribute("data-tags")+" ").indexOf(" "+f+" ")>-1)});
+  })});
+  /* page projet */
+  var dlg=document.getElementById("sheet"),shBody=document.getElementById("shBody"),store=document.getElementById("store");
+  var order=["lum","temp","multimetre","enreg","station","stm32","ad633","transistors","filtre","tp16","tp17","numer","strejc","pi","serrure","i2c","feux","ascenseur","reseau","turnover","embarque"],cur=null;
+  function art(id){return document.getElementById("proj-"+id)}
+  function putBack(){if(!cur)return;var a=art(cur);a.hidden=true;store.appendChild(a);shBody.innerHTML="";cur=null}
+  function show(id){
+    var a=art(id);if(!a)return;
+    if(cur)putBack();
+    var i=order.indexOf(id),h=document.createElement("div");
+    h.innerHTML='<h2></h2><p class="sub0"></p>';
+    h.querySelector("h2").textContent=a.getAttribute("data-title");
+    h.querySelector(".sub0").textContent=a.getAttribute("data-sub");
+    shBody.appendChild(h);a.hidden=false;shBody.appendChild(a);cur=id;
+    var p=order[(i+order.length-1)%order.length],n=order[(i+1)%order.length];
+    document.getElementById("shPrev").innerHTML="← <span>"+art(p).getAttribute("data-title")+"</span>";
+    document.getElementById("shNext").innerHTML="<span>"+art(n).getAttribute("data-title")+"</span> →";
+    document.getElementById("shPrev").setAttribute("data-go",p);
+    document.getElementById("shNext").setAttribute("data-go",n);
+    document.getElementById("shPos").textContent=(i+1)+" sur "+order.length;
+    dlg.setAttribute("aria-label",a.getAttribute("data-title"));
+    if(!dlg.open)dlg.showModal();
+    shBody.scrollTop=0;
+    try{history.replaceState(null,"","#projet-"+id)}catch(e){}
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-open]");if(b){e.preventDefault();show(b.getAttribute("data-open"))}
+  });
+  document.getElementById("shPrev").addEventListener("click",function(){show(this.getAttribute("data-go"))});
+  document.getElementById("shNext").addEventListener("click",function(){show(this.getAttribute("data-go"))});
+  document.getElementById("shClose").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  dlg.addEventListener("close",function(){putBack();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+  if(/^#projet-/.test(location.hash)){var id=location.hash.slice(8);if(art(id))show(id)}
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var NS="http://www.w3.org/2000/svg";
+  /* barre de progression */
+  var pr=document.createElement("div");pr.className="prog";document.body.appendChild(pr);
+  addEventListener("scroll",function(){var h=document.documentElement;pr.style.transform="scaleX("+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+")"},{passive:true});
+  /* révélations au défilement */
+  var rvs=document.querySelectorAll(".blk h2,.blk .intro,.chips,.tile,.comp-card,#suite .card,.facts div");
+  rvs.forEach(function(e,i){e.classList.add("rv");e.style.transitionDelay=(e.classList.contains("tile")||e.classList.contains("comp-card")?(i%3)*90:0)+"ms"});
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08});rvs.forEach(function(e){io.observe(e)})}
+  else rvs.forEach(function(e){e.classList.add("in")});
+  /* mots du titre */
+  var h1=document.querySelector(".hero h1");
+  if(h1){
+    (function wrap(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t))}else{var s=document.createElement("span");s.className="w";s.textContent=t;f.appendChild(s)}});n.replaceChild(f,c)}
+      else if(c.nodeType===1&&c.tagName!=="BR")wrap(c)})})(h1);
+  }
+  /* trace d'oscilloscope vivante */
+  var trace=document.querySelector(".trace"),live=null;
+  if(trace){
+    var old=trace.querySelector("path:not(.mid)");live=document.createElementNS(NS,"path");live.id="live";live.setAttribute("fill","none");live.setAttribute("stroke","var(--accent)");live.setAttribute("stroke-linejoin","round");old.parentNode.replaceChild(live,old);
+  }
+  var T={amp:30,freq:4,mx:.5,my:.4,x:0,y:0},C={amp:30,freq:4,ox:0,oy:0};
+  var t0=performance.now();
+  function drawTrace(t){
+    if(!live)return;
+    var N=160,d="",ph=t/700;
+    for(var i=0;i<=N;i++){
+      var u=i/N,x=u*980;
+      var near=Math.exp(-Math.pow((u-T.mx)*5,2));
+      var y=45+Math.sin(u*C.freq*Math.PI*2-ph)*C.amp*(0.55+0.45*near)+Math.sin(u*C.freq*Math.PI*6-ph*2.3)*C.amp*.12*near;
+      d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+    }
+    live.setAttribute("d",d);
+  }
+  /* souris */
+  var hero=document.querySelector(".hero"),glow,dot,mx=-999,my=-999,gx=0,gy=0,dx=0,dy=0;
+  if(fine&&!reduce){
+    glow=document.createElement("div");glow.className="glow";dot=document.createElement("div");dot.className="dot";
+    document.body.appendChild(glow);document.body.appendChild(dot);
+    addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;glow.classList.add("on");dot.classList.add("on")});
+    document.addEventListener("mouseleave",function(){glow.classList.remove("on");dot.classList.remove("on")});
+    document.addEventListener("mouseover",function(e){dot.classList.toggle("big",!!e.target.closest("a,button,.tile"))});
+  }
+  if(hero){
+    hero.addEventListener("mousemove",function(e){
+      var r=hero.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      hero.style.setProperty("--mx",(px*100)+"%");hero.style.setProperty("--my",(py*100)+"%");
+      T.mx=px;T.amp=22+ (1-py)*30;T.freq=2.5+px*5;T.x=px-.5;T.y=py-.5;
+    });
+    hero.addEventListener("mouseleave",function(){T.amp=30;T.freq=4;T.x=0;T.y=0});
+  }
+  /* boutons magnétiques */
+  if(fine&&!reduce){
+    document.querySelectorAll(".btn,.chip,.nav a").forEach(function(b){
+      b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.25)+"px,"+((e.clientY-r.top-r.height/2)*.35)+"px)"});
+      b.addEventListener("mouseleave",function(){b.style.transform=""});
+    });
+    /* inclinaison 3D des vignettes et reflet */
+    document.querySelectorAll(".tile").forEach(function(t){
+      t.addEventListener("mousemove",function(e){
+        var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+        t.style.transform="rotateY("+((px-.5)*14)+"deg) rotateX("+((.5-py)*10)+"deg) translateY(-6px)";
+        var c=t.querySelector(".cover");c.style.setProperty("--gx",(px*100)+"%");c.style.setProperty("--gy",(py*100)+"%");
+        var im=c.firstElementChild;if(im&&im.tagName!=="DIV")im.style.transformOrigin=(px*100)+"% "+(py*100)+"%";
+      });
+      t.addEventListener("mouseleave",function(){t.style.transform=""});
+    });
+    document.querySelectorAll(".comp-card").forEach(function(c){
+      c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--gx",(e.clientX-r.left)+"px");c.style.setProperty("--gy",(e.clientY-r.top)+"px")});
+    });
+  }
+  /* boucle d'animation */
+  function loop(t){
+    C.amp+=(T.amp-C.amp)*.08;C.freq+=(T.freq-C.freq)*.06;
+    if(glow){gx+=(mx-gx)*.14;gy+=(my-gy)*.14;glow.style.transform="translate("+gx+"px,"+gy+"px)";dx+=(mx-dx)*.5;dy+=(my-dy)*.5;dot.style.transform="translate("+dx+"px,"+dy+"px)"}
+    C.ox+=(T.x-C.ox)*.07;C.oy+=(T.y-C.oy)*.07;
+    document.querySelectorAll(".hero h1 .w").forEach(function(w,i){w.style.transform="translate("+(C.ox*-(10+i*3))+"px,"+(C.oy*-(6+i*2))+"px)"});
+    drawTrace(reduce?0:t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.createElement("canvas");cv.id="pcb";document.body.insertBefore(cv,document.body.firstChild);
+  var ctx=cv.getContext("2d"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var W,H,dim,bri,paths=[],pads=[],mx=-999,my=-999,sx=-999,sy=-999,pulses=[],G=44;
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function build(){
+    W=cv.width=innerWidth;H=cv.height=innerHeight;paths=[];pads=[];
+    var cols=Math.ceil(W/G),rows=Math.ceil(H/G),n=Math.round(cols*rows/9);
+    for(var i=0;i<n;i++){
+      var x=Math.floor(rnd(0,cols)),y=Math.floor(rnd(0,rows)),dir=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(rnd(0,4))];
+      var pts=[[x,y]],len=Math.floor(rnd(3,10));
+      for(var k=0;k<len;k++){
+        if(Math.random()<.35){var d=Math.random()<.5?1:-1;dir=dir[0]!==0?[0,d]:[d,0]}
+        var s=Math.floor(rnd(1,4));x+=dir[0]*s;y+=dir[1]*s;pts.push([x,y]);
+        if(Math.random()<.3&&k>1){var dd=Math.random()<.5?1:-1;x+=dir[0]*dd;y+=dir[1]*dd;pts.push([x,y])}
+      }
+      paths.push(pts.map(function(p){return[p[0]*G+G/2,p[1]*G+G/2]}));
+      pads.push(paths[i][0],paths[i][paths[i].length-1]);
+    }
+    function layer(col,w,pr){
+      var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
+      g.lineCap="round";g.lineJoin="round";g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w;
+      paths.forEach(function(p){g.beginPath();p.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()});
+      pads.forEach(function(q){g.beginPath();g.arc(q[0],q[1],pr,0,6.283);g.fill();g.globalCompositeOperation="destination-out";g.beginPath();g.arc(q[0],q[1],pr*.4,0,6.283);g.fill();g.globalCompositeOperation="source-over"});
+      return c;
+    }
+    dim=layer("rgba(160,225,185,.085)",2.2,5);bri=layer("rgba(190,255,215,.5)",2.6,6);
+    pulses=[];for(var j=0;j<18;j++)pulses.push({p:paths[Math.floor(rnd(0,paths.length))],t:rnd(0,1),v:rnd(.002,.006)});
+  }
+  function at(p,t){
+    var tot=0,seg=[];for(var i=1;i<p.length;i++){var l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);seg.push(l);tot+=l}
+    var d=t*tot;for(i=0;i<seg.length;i++){if(d<=seg[i]){var f=d/seg[i];return[p[i][0]+(p[i+1][0]-p[i][0])*f,p[i][1]+(p[i+1][1]-p[i][1])*f]}d-=seg[i]}
+    return p[p.length-1];
+  }
+  function frame(){
+    sx+=(mx-sx)*.18;sy+=(my-sy)*.18;
+    ctx.clearRect(0,0,W,H);ctx.drawImage(dim,0,0);
+    if(mx>-900&&!reduce){
+      var t=document.createElement("canvas");
+      if(!frame.tmp){frame.tmp=document.createElement("canvas")}
+      var tc=frame.tmp;if(tc.width!==W||tc.height!==H){tc.width=W;tc.height=H}
+      var g=tc.getContext("2d");g.globalCompositeOperation="source-over";g.clearRect(0,0,W,H);g.drawImage(bri,0,0);
+      g.globalCompositeOperation="destination-in";
+      var gr=g.createRadialGradient(sx,sy,0,sx,sy,260);gr.addColorStop(0,"rgba(0,0,0,1)");gr.addColorStop(1,"rgba(0,0,0,0)");
+      g.fillStyle=gr;g.fillRect(0,0,W,H);ctx.drawImage(tc,0,0);
+    }
+    if(!reduce){
+      pulses.forEach(function(u){
+        u.t+=u.v;if(u.t>1){u.t=0;u.p=paths[Math.floor(rnd(0,paths.length))]}
+        var q=at(u.p,u.t);ctx.beginPath();ctx.arc(q[0],q[1],3,0,6.283);ctx.fillStyle="rgba(255,209,102,.95)";ctx.shadowColor="rgba(255,209,102,.9)";ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
+      });
+      requestAnimationFrame(frame);
+    }
+  }
+  addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY});
+  var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){build();if(reduce)frame()},200)});
+  build();frame();
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var dlg=document.getElementById("sheet"),body=document.getElementById("shBody");
+  /* anneaux au clic + origine de l'ouverture */
+  document.addEventListener("click",function(e){
+    if(!reduce){
+      var t=e.target.closest("a,button,.tile");
+      if(t){[0,1].forEach(function(i){var r=document.createElement("div");r.className="ring"+(i?" s":"");r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);setTimeout(function(){r.remove()},1000)})}
+    }
+    if(e.target.closest("[data-open]")&&!dlg.open){dlg.style.setProperty("--ox",e.clientX+"px");dlg.style.setProperty("--oy",e.clientY+"px")}
+  },true);
+  /* fermeture animée (bouton, fond, Échap) */
+  var oc=dlg.close.bind(dlg);
+  dlg.close=function(){if(!dlg.open||dlg.classList.contains("closing"))return;if(reduce){oc();return}dlg.classList.add("closing");setTimeout(function(){dlg.classList.remove("closing");oc()},260)};
+  dlg.addEventListener("cancel",function(e){e.preventDefault();dlg.close()});
+  /* glissement précédent / suivant */
+  function slide(c){body.classList.remove("goN","goP");void body.offsetWidth;body.classList.add(c)}
+  document.getElementById("shNext").addEventListener("click",function(){slide("goN")});
+  document.getElementById("shPrev").addEventListener("click",function(){slide("goP")});
+  /* filtre : les vignettes réapparaissent en cascade */
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){
+    var i=0;document.querySelectorAll(".tile").forEach(function(t){if(t.hidden||reduce)return;t.animate([{opacity:0,transform:"scale(.88) translateY(24px)"},{opacity:1,transform:"none"}],{duration:480,delay:(i++)*70,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})});
+  })});
+  /* menu : le titre de la section secoue en arrivant */
+  document.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){
+    var t=document.querySelector(a.getAttribute("href")+" h2");if(!t||reduce)return;
+    setTimeout(function(){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")},650);
+  })});
+})();
+</script>
+<script>
+(function(){
+  function sync(){[["tiles","grpProj"],["tiles2","grpTp"]].forEach(function(g){
+    var any=[].some.call(document.querySelectorAll("#"+g[0]+" .tile"),function(t){return !t.hidden});
+    var h=document.getElementById(g[1]);h.style.display=any?"":"none";h.nextElementSibling.style.display=any?"":"none";document.getElementById(g[0]).style.display=any?"":"none"})}
+  document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){setTimeout(sync,0)})});
+})();
+</script>
+</body>
+</html>
