@@ -386,6 +386,10 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
       <div class="cover"><img src="img/stm32_montage.jpg" alt="Montage STM32 avec capteur TMP36 et deux afficheurs 7 segments"><div class="veil">Voir le projet</div></div>
       <div class="cap"><h3>Thermomètre STM32</h3><p>TMP36, afficheurs 7 segments, liaison série</p><ul class="tags"><li>Concevoir</li><li>Vérifier</li><li>Implanter</li></ul></div>
     </button>
+    <button class="tile" data-open="ambirg" data-tags="Concevoir Maintenir Implanter">
+      <div class="cover"><img src="img/ambirg_3d_dessus.jpg" alt="Vue 3D de la carte AmbiRG v1.0"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>AmbiRG : Ambilight et carte dédiée</h3><p>72 LED en Wi-Fi, calculs, carte PCB double face</p><ul class="tags"><li>Concevoir</li><li>Maintenir</li><li>Implanter</li></ul></div>
+    </button>
   </div>
   <h3 class="grp" id="grpTp">Travaux pratiques</h3>
   <p class="grpnote">Exercices encadrés en séance : calculs, montages et mesures.</p>
@@ -906,6 +910,53 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
   <h3 class="sec">Firmware et robot</h3>
   <p>Firmware C/C++ sur Nucleo-L432KC : ADC, timers, interruptions, télémesure vers une interface JS. Robot mobile piloté en IP/WiFi sous PlatformIO, projet d'équipe de 3, classé 4e sur 10, avec bouclier avant conçu en 3D.</p>
   <div class="ph">Photos à ajouter : robot ECE, capture VHDL</div>
+</article>
+
+<article id="proj-ambirg" hidden data-title="AmbiRG : Ambilight piloté en Wi-Fi et carte dédiée" data-sub="Projet personnel · seul · décembre 2026 · Proteus 9, WLED, HyperHDR">
+  <ul class="ac"><li>Concevoir : dimensionner l'alimentation, les pistes, la protection et le niveau logique</li><li>Maintenir : trouver la cause d'un scintillement et d'une liaison trop lente</li><li>Implanter : monter le système, puis concevoir la carte AmbiRG v1.0</li></ul>
+  <h3 class="sec">Le projet</h3>
+  <p>Derrière mon écran 27 pouces 2K, un ruban de 72 LED adressables WS2812B reproduit en temps réel les couleurs des bords de l'image : c'est l'effet Ambilight, fait maison. Le PC capture l'écran avec HyperHDR et envoie les couleurs en Wi-Fi à un ESP32 qui fait tourner WLED. L'objectif était de construire toute la chaîne, des calculs jusqu'à une carte électronique dédiée.</p>
+  <figure class="fig"><img src="img/ambirg_synoptique.png" alt="Synoptique : PC, ESP32, 74AHCT125, ruban, alimentation, fusible et filtrage" loading="lazy"><figcaption>Synoptique. Les masses de l'alimentation, de l'ESP32 et du ruban sont reliées entre elles.</figcaption></figure>
+  <h3 class="sec">Concevoir : les calculs</h3>
+  <ul>
+    <li><strong>Courant :</strong> 72 LED × 60 mA = 4,32 A au blanc plein. L'alimentation fait 5 V 6 A et WLED limite le courant à 4,5 A.</li>
+    <li><strong>Largeur de piste :</strong> la formule IPC-2221 donne au minimum 122 mil², soit 2,25 mm. J'ai pris 2,54 mm.</li>
+    <li><strong>Chute de tension :</strong> 35 mV sur la carte, soit 0,7 % de 5 V.</li>
+    <li><strong>Fusible :</strong> 7,5 A, entre le courant consommé (4,32 A) et le courant maximal du câble 18 AWG (10 A).</li>
+    <li><strong>Niveau logique :</strong> le ruban demande au moins 0,7 × 5 V = 3,5 V sur sa donnée. L'ESP32 sort 3,3 V : un buffer 74AHCT125 remonte le signal à 5 V.</li>
+  </ul>
+  <h3 class="sec">Logiciel et réglages</h3>
+  <div class="two">
+    <figure class="fig"><img src="img/ambirg_wled.png" alt="Réglages LED de WLED" loading="lazy" style="max-height:420px;width:auto;max-width:100%"><figcaption>WLED : 72 LED, GPIO 16, ordre GRB, limite à 4500 mA.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_hyperhdr.png" alt="Réglages HyperHDR" loading="lazy"><figcaption>HyperHDR : contrôleur WLED, capture d'écran, disposition 34 / 19 / 19.</figcaption></figure>
+  </div>
+  <h3 class="sec">Maintenir : problèmes et solutions</h3>
+  <div class="scroll"><table><thead><tr><th>Problème</th><th>Solution</th></tr></thead><tbody>
+    <tr><td>Pilote USB du CP2102 absent</td><td>Installer le pilote CP210x</td></tr>
+    <tr><td>Débit USB insuffisant pour HyperSerialESP32</td><td>Passer en WLED sur Wi-Fi</td></tr>
+    <tr><td>Flashage impossible</td><td>Maintenir le bouton BOOT pendant le flash</td></tr>
+    <tr><td>Scintillement des LED</td><td>Relier toutes les masses (masse commune)</td></tr>
+    <tr><td>Couleurs mal placées</td><td>Entrée 53 et sens inverse dans HyperHDR</td></tr>
+    <tr><td>Empreintes introuvables sous Proteus</td><td>Utiliser ELEC-RAD20 et SIL-100-15</td></tr>
+  </tbody></table></div>
+  <p>Le problème principal : HyperSerialESP32 demande un débit de 2 Mb/s, alors que la puce CP2102 de la carte plafonne à 1 Mb/s en USB. La solution a été de transmettre en Wi-Fi via WLED, sans toucher au matériel.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/ambirg_avant.jpg" alt="LED instables, GND de l'ESP32 non relié" loading="lazy"><figcaption>Avant : GND de l'ESP32 non relié, LED instables.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_apres.jpg" alt="Ruban stable après ajout de la masse commune" loading="lazy"><figcaption>Après : masse commune ajoutée, ruban stable.</figcaption></figure>
+  </div>
+  <h3 class="sec">Implanter : la carte AmbiRG v1.0</h3>
+  <p>Carte double face de 100 × 100 mm au plus, conçue sous Proteus 9 : schéma, routage et export des fichiers de fabrication (Gerber). Plan de masse sur la face du dessous, sauf sous l'antenne Wi-Fi de l'ESP32. Largeurs de piste : 100 mil pour la puissance, 40 mil pour l'alimentation de l'ESP32, 25 mil pour la logique et 20 mil pour les données. Le contrôle des règles électriques (ERC) et de conception (DRC) ne donne aucune erreur.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/ambirg_schema.png" alt="Schéma de la carte AmbiRG sous Proteus" loading="lazy"><figcaption>Schéma sous Proteus.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_pcb.jpg" alt="Routage de la carte AmbiRG" loading="lazy"><figcaption>Routage de la carte.</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure class="fig"><img src="img/ambirg_3d_dessus.jpg" alt="Vue 3D de la carte, dessus" loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Vue 3D, dessus.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_3d_dessous.jpg" alt="Vue 3D de la carte, dessous" loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Vue 3D, dessous : marquage « AmbiRG v1.0 – R. Gaoua 2026 ».</figcaption></figure>
+  </div>
+  <h3 class="sec">Bilan</h3>
+  <p>Le système fonctionne en montage provisoire : les 72 LED répondent au PC en Wi-Fi. La carte AmbiRG v1.0 est conçue et prête à être commandée.</p>
+  <p class="note">Limite : la carte n'est pas encore fabriquée ni soudée, donc je n'ai pas de mesure à montrer sur la carte elle-même. Prévu pour la v1.1 : protection contre l'inversion de polarité par MOSFET P, fusible intégré à la carte et boîtier imprimé en 3D.</p>
 </article>
 
 <article id="proj-multimetre" hidden data-title="Carte multimètre" data-sub="CAO, fabrication, soudure, tests · en lien avec un flyer de présentation">
