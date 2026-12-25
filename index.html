@@ -454,6 +454,10 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
       <div class="cover"><div class="typo"><b>STM32<br>VHDL</b><span>Firmware, FPGA, robot ECE</span></div><div class="veil">Voir le projet</div></div>
       <div class="cap"><h3>Systèmes embarqués</h3><p>Serrure FPGA, fréquencemètre, firmware, robot</p><ul class="tags"><li>Implanter</li></ul></div>
     </button>
+    <button class="tile" data-open="zumo" data-tags="Implanter">
+      <div class="cover"><div class="typo"><b>MLI<br>Zumo</b><span>Arduino, DRV8835, moteurs CC</span></div><div class="veil">Voir le TP</div></div>
+      <div class="cap"><h3>Robot Zumo : commande en MLI</h3><p>Deux moteurs, pont en H DRV8835</p><ul class="tags"><li>Implanter</li></ul></div>
+    </button>
   </div>
 </section>
 
@@ -698,7 +702,8 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
   <p class="note">Pièges rencontrés : réglage 1X ou 10X de la sonde différent de celui affiché à l'écran, mauvais contact qui donnait seulement 200 mV de diaphonie, et niveau de trigger (−360 mV) sous le signal. Je n'ai pas encore relevé CAN_CS_N, CNA_CS_N et CNA_WR_N.</p>
   <h3 class="sec">Implanter</h3>
   <p>Câblage des fonctions FP1 à FP6 selon les schémas, avec contrôle de chaque étage à l'oscilloscope. Amplificateur de puissance en classe AB : TL081 inverseur, Darlington 2N2222 + BD135 et 2N2907 + BD140, résistances de 1,5 Ω, alimentation ±10 V, haut-parleur de 4 Ω.</p>
-  <div class="ph">Photo à ajouter : enregistreur vocal câblé</div>
+  <figure class="fig"><img src="img/enreg_montage.jpg" alt="Plaque d'essai de l'enregistreur vocal câblée, avec les oscilloscopes derrière" loading="lazy" style="max-height:620px;width:auto;max-width:100%"><figcaption>Le montage de l'enregistreur vocal câblé sur plaque d'essai, devant les oscilloscopes.</figcaption></figure>
+  <figure class="fig"><video controls muted playsinline preload="metadata" poster="img/enreg_essai_poster.jpg" src="img/enreg_essai.mp4" style="display:block;width:auto;max-width:100%;max-height:520px;border:1px solid var(--line);border-radius:4px;background:#000"></video><figcaption>Le montage pendant un essai en salle de TP (vidéo sans le son).</figcaption></figure>
 </article>
 
 <article id="proj-transistors" hidden data-title="Étage de puissance push-pull" data-sub="TP transistors · calculs">
@@ -910,6 +915,26 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
   <h3 class="sec">Firmware et robot</h3>
   <p>Firmware C/C++ sur Nucleo-L432KC : ADC, timers, interruptions, télémesure vers une interface JS. Robot mobile piloté en IP/WiFi sous PlatformIO, projet d'équipe de 3, classé 4e sur 10, avec bouclier avant conçu en 3D.</p>
   <div class="ph">Photos à ajouter : robot ECE, capture VHDL</div>
+</article>
+
+<article id="proj-zumo" hidden data-title="Robot Zumo : commande des moteurs en MLI" data-sub="TP Énergie n°3 · en binôme · Arduino Uno · DRV8835 · BUT2 GEII">
+  <ul class="ac"><li>Implanter : programmer la commande en tension de deux moteurs à courant continu</li></ul>
+  <h3 class="sec">Le TP</h3>
+  <p>Faire avancer, reculer et tourner un robot Zumo en commandant la tension de ses deux moteurs à courant continu. Le circuit DRV8835, qui contient deux ponts en H, est piloté par des signaux MLI (PWM) que génère un Arduino Uno. Le robot est alimenté par quatre piles de 1,2 V en série, soit 4,8 V. TP réalisé en binôme, et programme essayé sur le robot.</p>
+  <h3 class="sec">Le principe</h3>
+  <ul>
+    <li><strong>Pont en H :</strong> quatre interrupteurs autour du moteur. En fermant deux interrupteurs en diagonale, on applique +V ou −V au moteur, ce qui change son sens de rotation. Il y a un pont par moteur.</li>
+    <li><strong>Mode Phase/Enable :</strong> la broche PHASE choisit le sens, la broche ENABLE reçoit le signal MLI qui règle la vitesse. La tension moyenne vaut Um moy = α × VM, avec α le rapport cyclique.</li>
+  </ul>
+  <h3 class="sec">Le programme</h3>
+  <ul>
+    <li><strong>Broches :</strong> MLI gauche sur la 10, MLI droite sur la 9, sens sur la 8 et la 7.</li>
+    <li><strong>Avec analogWrite :</strong> la fréquence est fixe, environ 490 Hz, et 127 sur 255 donne 50 % de rapport cyclique. Deux fonctions, setLeftSpeed et setRightSpeed, prennent une vitesse signée : le signe donne le sens. Une fonction stop coupe les deux moteurs.</li>
+    <li><strong>Séquence demandée :</strong> avancer 2 s à 50 %, s'arrêter 2 s, reculer, tourner, puis un carré.</li>
+    <li><strong>Avec la bibliothèque TimerOne :</strong> la fréquence monte à 15 kHz, ce qui réduit les ondulations du courant dans les moteurs. Le rapport cyclique est alors sur 10 bits, de 0 à 1023 : 50 % vaut 512, et une valeur de 127 ne donne plus que 12 %. TimerOne ne fonctionne que sur les broches 9 et 10.</li>
+  </ul>
+  <p class="note">Limites : la commande est en boucle ouverte. Les virages sont réglés au temps (environ 400 ms, à ajuster sur le robot), et le robot ne mesure ni sa vitesse ni sa position. Pour aller plus loin, il faudrait des codeurs sur les roues et une commande en boucle fermée. </p>
+  <figure class="fig"><video controls muted playsinline preload="metadata" poster="img/zumo_robot_poster.jpg" src="img/zumo_robot.mp4" style="display:block;width:auto;max-width:100%;max-height:520px;border:1px solid var(--line);border-radius:4px;background:#000"></video><figcaption>Le robot Zumo qui exécute le programme sur le bureau (vidéo sans le son).</figcaption></figure>
 </article>
 
 <article id="proj-ambirg" hidden data-title="AmbiRG : Ambilight piloté en Wi-Fi et carte dédiée" data-sub="Projet personnel · seul · décembre 2026 · Proteus 9, WLED, HyperHDR">
