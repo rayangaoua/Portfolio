@@ -388,7 +388,7 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
     </button>
     <button class="tile" data-open="ambirg" data-tags="Concevoir Maintenir Implanter">
       <div class="cover"><img src="img/ambirg_3d_dessus.jpg" alt="Vue 3D de la carte AmbiRG v1.0"><div class="veil">Voir le projet</div></div>
-      <div class="cap"><h3>AmbiRG : Ambilight et carte dédiée</h3><p>72 LED en Wi-Fi, calculs, carte PCB double face</p><ul class="tags"><li>Concevoir</li><li>Maintenir</li><li>Implanter</li></ul></div>
+      <div class="cap"><h3>AmbiRG : Ambilight et carte dédiée</h3><p>71 LED en Wi-Fi, montage fait, carte PCB commandée</p><ul class="tags"><li>Concevoir</li><li>Maintenir</li><li>Implanter</li></ul></div>
     </button>
   </div>
   <h3 class="grp" id="grpTp">Travaux pratiques</h3>
@@ -457,6 +457,14 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
     <button class="tile" data-open="zumo" data-tags="Implanter">
       <div class="cover"><div class="typo"><b>MLI<br>Zumo</b><span>Arduino, DRV8835, moteurs CC</span></div><div class="veil">Voir le TP</div></div>
       <div class="cap"><h3>Robot Zumo : commande en MLI</h3><p>Deux moteurs, pont en H DRV8835</p><ul class="tags"><li>Implanter</li></ul></div>
+    </button>
+  </div>
+  <h3 class="grp" id="grpAutre">Autre projet personnel</h3>
+  <p class="grpnote">Hors électronique : un projet de loisir, pour montrer ma méthode.</p>
+  <div class="tiles" id="tiles3">
+    <button class="tile" data-open="obj140" data-tags="">
+      <div class="cover"><img src="img/obj140_apres.jpg" alt="Le char Object 140 avec le skin Furtif en jeu"><div class="veil">Voir le projet</div></div>
+      <div class="cap"><h3>Object 140 : skin 3D « Furtif »</h3><p>Blender et scripts Python, mod pour World of Tanks</p></div>
     </button>
   </div>
 </section>
@@ -940,11 +948,11 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
 <article id="proj-ambirg" hidden data-title="AmbiRG : Ambilight piloté en Wi-Fi et carte dédiée" data-sub="Projet personnel · seul · décembre 2026 · Proteus 9, WLED, HyperHDR">
   <ul class="ac"><li>Concevoir : dimensionner l'alimentation, les pistes, la protection et le niveau logique</li><li>Maintenir : trouver la cause d'un scintillement et d'une liaison trop lente</li><li>Implanter : monter le système, puis concevoir la carte AmbiRG v1.0</li></ul>
   <h3 class="sec">Le projet</h3>
-  <p>Derrière mon écran 27 pouces 2K, un ruban de 72 LED adressables WS2812B reproduit en temps réel les couleurs des bords de l'image : c'est l'effet Ambilight, fait maison. Le PC capture l'écran avec HyperHDR et envoie les couleurs en Wi-Fi à un ESP32 qui fait tourner WLED. L'objectif était de construire toute la chaîne, des calculs jusqu'à une carte électronique dédiée.</p>
+  <p>Derrière mon écran 27 pouces 2K, un ruban de 71 LED adressables WS2812B reproduit en temps réel les couleurs des bords de l'image : c'est l'effet Ambilight, fait maison. Le PC capture l'écran avec HyperHDR et envoie les couleurs en Wi-Fi à un ESP32 qui fait tourner WLED. L'objectif était de construire toute la chaîne, des calculs jusqu'à une carte électronique dédiée.</p>
   <figure class="fig"><img src="img/ambirg_synoptique.png" alt="Synoptique : PC, ESP32, 74AHCT125, ruban, alimentation, fusible et filtrage" loading="lazy"><figcaption>Synoptique. Les masses de l'alimentation, de l'ESP32 et du ruban sont reliées entre elles.</figcaption></figure>
   <h3 class="sec">Concevoir : les calculs</h3>
   <ul>
-    <li><strong>Courant :</strong> 72 LED × 60 mA = 4,32 A au blanc plein. L'alimentation fait 5 V 6 A et WLED limite le courant à 4,5 A.</li>
+    <li><strong>Courant :</strong> 71 LED utilisées, mais je calcule sur 72 par sécurité : 72 × 60 mA = 4,32 A au blanc plein. L'alimentation fait 5 V 6 A et WLED limite le courant à 4,5 A.</li>
     <li><strong>Largeur de piste :</strong> la formule IPC-2221 donne au minimum 122 mil², soit 2,25 mm. J'ai pris 2,54 mm.</li>
     <li><strong>Chute de tension :</strong> 35 mV sur la carte, soit 0,7 % de 5 V.</li>
     <li><strong>Fusible :</strong> 7,5 A, entre le courant consommé (4,32 A) et le courant maximal du câble 18 AWG (10 A).</li>
@@ -952,8 +960,8 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
   </ul>
   <h3 class="sec">Logiciel et réglages</h3>
   <div class="two">
-    <figure class="fig"><img src="img/ambirg_wled.png" alt="Réglages LED de WLED" loading="lazy" style="max-height:420px;width:auto;max-width:100%"><figcaption>WLED : 72 LED, GPIO 16, ordre GRB, limite à 4500 mA.</figcaption></figure>
-    <figure class="fig"><img src="img/ambirg_hyperhdr.png" alt="Réglages HyperHDR" loading="lazy"><figcaption>HyperHDR : contrôleur WLED, capture d'écran, disposition 34 / 19 / 19.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_wled.png" alt="Réglages LED de WLED" loading="lazy" style="max-height:420px;width:auto;max-width:100%"><figcaption>WLED : 71 LED, GPIO 16, ordre GRB, limite à 4500 mA.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_hyperhdr.png" alt="Réglages HyperHDR" loading="lazy"><figcaption>HyperHDR : contrôleur WLED, capture d'écran, disposition 34 / 19 / 18, entrée 52, sens inverse.</figcaption></figure>
   </div>
   <h3 class="sec">Maintenir : problèmes et solutions</h3>
   <div class="scroll"><table><thead><tr><th>Problème</th><th>Solution</th></tr></thead><tbody>
@@ -961,7 +969,9 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
     <tr><td>Débit USB insuffisant pour HyperSerialESP32</td><td>Passer en WLED sur Wi-Fi</td></tr>
     <tr><td>Flashage impossible</td><td>Maintenir le bouton BOOT pendant le flash</td></tr>
     <tr><td>Scintillement des LED</td><td>Relier toutes les masses (masse commune)</td></tr>
-    <tr><td>Couleurs mal placées</td><td>Entrée 53 et sens inverse dans HyperHDR</td></tr>
+    <tr><td>Couleurs mal placées</td><td>Entrée 52 et sens inverse dans HyperHDR</td></tr>
+    <tr><td>Soudure de la donnée arrachée au soudage</td><td>Recouper aux grandes pastilles (18 LED à droite)</td></tr>
+    <tr><td>Les LED ne suivent pas l'écran</td><td>Choisir le bon écran dans HyperHDR</td></tr>
     <tr><td>Empreintes introuvables sous Proteus</td><td>Utiliser ELEC-RAD20 et SIL-100-15</td></tr>
   </tbody></table></div>
   <p>Le problème principal : HyperSerialESP32 demande un débit de 2 Mb/s, alors que la puce CP2102 de la carte plafonne à 1 Mb/s en USB. La solution a été de transmettre en Wi-Fi via WLED, sans toucher au matériel.</p>
@@ -979,9 +989,66 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
     <figure class="fig"><img src="img/ambirg_3d_dessus.jpg" alt="Vue 3D de la carte, dessus" loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Vue 3D, dessus.</figcaption></figure>
     <figure class="fig"><img src="img/ambirg_3d_dessous.jpg" alt="Vue 3D de la carte, dessous" loading="lazy" style="max-height:300px;width:auto;max-width:100%"><figcaption>Vue 3D, dessous : marquage « AmbiRG v1.0 – R. Gaoua 2026 ».</figcaption></figure>
   </div>
+  <h3 class="sec">Montage et réglages finaux</h3>
+  <p>J'ai monté le ruban derrière l'écran le 28 décembre 2026 : profilés en aluminium coupés, angles soudés, ruban testé à chaque étape (18 LED, puis 52, puis 71), puis collé au dos de l'écran avec de l'adhésif 3M VHB.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/ambirg_decoupe.jpg" alt="Découpe d'un profilé en aluminium à la scie" loading="lazy" style="max-height:340px;width:auto;max-width:100%"><figcaption>Découpe d'un profilé à la scie.</figcaption></figure>
+    <figure class="fig"><img src="img/ambirg_essai.jpg" alt="Essai à blanc des profilés au dos de l'écran" loading="lazy" style="max-height:340px;width:auto;max-width:100%"><figcaption>Essai à blanc au dos de l'écran.</figcaption></figure>
+  </div>
+  <p>Deux réglages restaient à faire : HyperHDR capturait le mauvais écran (DISPLAY2) et la puissance de sortie était limitée à 0,5. Après correction (gamma 1,2 et « Force max brightness » dans WLED), les LED suivent l'image à pleine puissance.</p>
+  <figure class="fig"><img src="img/ambirg_resultat.jpg" alt="Écran allumé : les couleurs des bords se retrouvent sur le mur" loading="lazy"><figcaption>Résultat : les couleurs du bord de l'écran se retrouvent sur le mur.</figcaption></figure>
+  <p>Règles de sécurité que je me suis fixées : allumer l'alimentation 5 V, puis l'USB (et éteindre dans l'ordre inverse) ; ne jamais brancher ou débrancher un fil sous tension ; alimentation et fils tièdes au maximum, jamais brûlants.</p>
   <h3 class="sec">Bilan</h3>
-  <p>Le système fonctionne en montage provisoire : les 72 LED répondent au PC en Wi-Fi. La carte AmbiRG v1.0 est conçue et prête à être commandée.</p>
-  <p class="note">Limite : la carte n'est pas encore fabriquée ni soudée, donc je n'ai pas de mesure à montrer sur la carte elle-même. Prévu pour la v1.1 : protection contre l'inversion de polarité par MOSFET P, fusible intégré à la carte et boîtier imprimé en 3D.</p>
+  <p>L'Ambilight est monté derrière l'écran et les 71 LED suivent l'image du PC en Wi-Fi. La carte AmbiRG v1.0 est commandée et remplacera le montage provisoire.</p>
+  <p class="note">Limite : la carte n'est pas encore reçue ni soudée, donc je n'ai pas de mesure à montrer sur la carte elle-même. Prévu pour la v1.1 : protection contre l'inversion de polarité par MOSFET P, fusible intégré à la carte et boîtier imprimé en 3D.</p>
+</article>
+
+<article id="proj-obj140" hidden data-title="Object 140 : skin 3D « Furtif » pour World of Tanks" data-sub="Projet personnel · seul · 2026 · Blender, Python (bpy, bmesh, numpy), Canva">
+  <p class="note">Ce projet est un loisir, en dehors du programme du BUT et sans lien avec l'électronique. Je le montre pour ma façon de travailler : tester petit, écrire un script, lire la console, isoler le problème.</p>
+  <h3 class="sec">Le projet</h3>
+  <p>Je crée un skin 3D personnalisé pour l'Object 140, un char de rang X de World of Tanks. J'ai d'abord validé toute la chaîne de travail avec une pièce test, puis j'ai construit un style « furtif agressif » : noir mat, pics rouillés, cornes, yeux et lignes rouges. Le mod n'est visible que sur mon PC et respecte les règles du jeu.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/obj140_avant.jpg" alt="Le char avant modification, en jeu" loading="lazy"><figcaption>Avant : le char d'origine, en jeu.</figcaption></figure>
+    <figure class="fig"><img src="img/obj140_apres.jpg" alt="Le char avec le skin Furtif, en jeu" loading="lazy"><figcaption>Après : le skin Furtif, en jeu. Les cornes suivent la tourelle et les anneaux suivent le canon.</figcaption></figure>
+  </div>
+  <h3 class="sec">Étape 1 : tester toute la chaîne</h3>
+  <p>Avant de créer le vrai skin, je vérifie qu'une modification fait bien tout le trajet : Blender, export, jeu. J'ai installé Blender et les plugins, importé le char depuis le jeu, puis exporté une première version et vérifié le résultat dans le garage du jeu.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/obj140_import.jpg" alt="Le char importé dans Blender" loading="lazy"><figcaption>Le char importé dans Blender.</figcaption></figure>
+    <figure class="fig"><img src="img/obj140_test_chaine.jpg" alt="Première version exportée, vue dans le garage du jeu" loading="lazy"><figcaption>Première version exportée, vérifiée dans le garage du jeu.</figcaption></figure>
+  </div>
+  <h3 class="sec">Étape 2 : le concept</h3>
+  <p>J'ai esquissé 5 styles (agressif, joyeux, futuriste, post-apo, steampunk) et comparé les ambiances avec des images générées par l'IA de Canva. J'ai retenu la variante « Furtif » : noir, angles, lignes et yeux rouges.</p>
+  <figure class="fig"><img src="img/obj140_concept.jpg" alt="Image de concept du style Furtif" loading="lazy"><figcaption>Image de concept générée avec l'IA de Canva : ce n'est pas mon modèle, c'est l'objectif visé.</figcaption></figure>
+  <h3 class="sec">Étape 3 : des pièces créées par scripts Python</h3>
+  <p>Chaque pièce est générée, dimensionnée et placée par un script : il suffit de changer un chiffre pour l'ajuster. J'ai fait la plaque avant avec 6 gros pics, des plaques latérales en trapèze, des ailerons de tourelle, des flancs à panneaux creusés, des pics arrière, une antenne, des anneaux de canon et un lance-fumigènes.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/obj140_pieces1.jpg" alt="Pièces ajoutées sur le char dans Blender" loading="lazy"><figcaption>Pièces générées et placées par script.</figcaption></figure>
+    <figure class="fig"><img src="img/obj140_pieces2.jpg" alt="Plaques latérales sur le char dans Blender" loading="lazy"><figcaption>Plaques latérales en trapèze.</figcaption></figure>
+  </div>
+  <p>Le dôme de la tourelle est arrondi. Pour coller les cornes, les yeux et les tubes, le script tire un rayon vers la tourelle et pose la pièce exactement sur la surface touchée (lancer de rayons). Ensuite, chaque pièce est fusionnée avec la caisse, la tourelle ou le canon, pour suivre leurs mouvements en jeu.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/obj140_anneaux.jpg" alt="Anneaux du canon dans Blender" loading="lazy"><figcaption>Anneaux du canon.</figcaption></figure>
+    <figure class="fig"><img src="img/obj140_modele.jpg" alt="Le modèle complet dans Blender" loading="lazy"><figcaption>Le modèle complet, toutes les pièces en place.</figcaption></figure>
+  </div>
+  <h3 class="sec">Étape 4 : la texture</h3>
+  <p>Noir mat, yeux et anneaux rouges, lignes rouges sur les jupes, la plaque avant et autour de la tourelle, et une rouille générée par script sur les pics.</p>
+  <div class="two">
+    <figure class="fig"><img src="img/obj140_texture1.jpg" alt="Texture noire avec anneaux de canon rouges" loading="lazy"><figcaption>Noir mat, anneaux rouges.</figcaption></figure>
+    <figure class="fig"><img src="img/obj140_texture2.jpg" alt="Texture noire avec lignes rouges sur les jupes" loading="lazy"><figcaption>Lignes rouges sur les jupes et la plaque avant.</figcaption></figure>
+  </div>
+  <h3 class="sec">Problèmes et solutions</h3>
+  <div class="scroll"><table><thead><tr><th>Problème</th><th>Solution</th></tr></thead><tbody>
+    <tr><td>Le plugin ne marchait pas sur Blender 4.0</td><td>Installer Blender 4.3.2, la version demandée</td></tr>
+    <tr><td>Pièces flottantes ou enfoncées sur la tourelle ronde</td><td>Lancer de rayons pour trouver la vraie surface</td></tr>
+    <tr><td>Anneaux du canon placés à l'arrière en jeu</td><td>Les ajouter au groupe de sommets lié à l'os du canon</td></tr>
+    <tr><td>Couleurs au hasard sur les nouvelles pièces</td><td>Corriger les coordonnées de texture (UV) dans le bon calque</td></tr>
+    <tr><td>Rouge trop sombre en jeu</td><td>Corriger les faces retournées et l'occlusion ambiante</td></tr>
+    <tr><td>Lignes des jupes tournées vers le sol</td><td>Les recréer, plus larges et inclinées vers le haut</td></tr>
+  </tbody></table></div>
+  <h3 class="sec">Bilan</h3>
+  <p>Le char final s'affiche en jeu sans plantage. Ce que j'en retiens : la modélisation 3D sous Blender, la programmation de scripts Python (bpy, bmesh, numpy), la géométrie vectorielle (rotations, normales, lancer de rayons), les textures (UV, PBR, rouille procédurale) et une méthode de débogage : tester petit, lire la console, isoler.</p>
+  <p class="note">Limite : c'est une première version. Le mod n'est pas publié. Prévu pour la suite : une version avec niveaux de détail et une vidéo du char, une tourelle en blocs anguleux, puis des animations et des effets lumineux.</p>
 </article>
 
 <article id="proj-multimetre" hidden data-title="Carte multimètre" data-sub="CAO, fabrication, soudure, tests · en lien avec un flyer de présentation">
@@ -1080,7 +1147,7 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
   })});
   /* page projet */
   var dlg=document.getElementById("sheet"),shBody=document.getElementById("shBody"),store=document.getElementById("store");
-  var order=["lum","temp","multimetre","enreg","station","stm32","ad633","transistors","filtre","tp16","tp17","numer","strejc","pi","serrure","i2c","feux","ascenseur","reseau","turnover","embarque"],cur=null;
+  var order=["lum","temp","multimetre","enreg","station","stm32","ad633","transistors","filtre","tp16","tp17","numer","strejc","pi","serrure","i2c","feux","ascenseur","reseau","turnover","embarque","zumo","ambirg","obj140"],cur=null;
   function art(id){return document.getElementById("proj-"+id)}
   function putBack(){if(!cur)return;var a=art(cur);a.hidden=true;store.appendChild(a);shBody.innerHTML="";cur=null}
   function show(id){
@@ -1292,7 +1359,7 @@ dialog.sheet.closing::backdrop{animation:bdOut .26s ease-in forwards}
 </script>
 <script>
 (function(){
-  function sync(){[["tiles","grpProj"],["tiles2","grpTp"]].forEach(function(g){
+  function sync(){[["tiles","grpProj"],["tiles2","grpTp"],["tiles3","grpAutre"]].forEach(function(g){
     var any=[].some.call(document.querySelectorAll("#"+g[0]+" .tile"),function(t){return !t.hidden});
     var h=document.getElementById(g[1]);h.style.display=any?"":"none";h.nextElementSibling.style.display=any?"":"none";document.getElementById(g[0]).style.display=any?"":"none"})}
   document.querySelectorAll(".chip").forEach(function(c){c.addEventListener("click",function(){setTimeout(sync,0)})});
